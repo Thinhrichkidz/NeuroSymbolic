@@ -1,0 +1,15 @@
+# ADNI data is under a data-use agreement: never commit data, per-participant outputs, or the duplicates folder
+data/**
+!data/**/
+!data/**/.gitkeep
+outputs/predictions/*
+!outputs/predictions/.gitkeep
+_to_review/
+MANIFEST.csv
+*.rda
+*.csv
+*.tar.gz
+*.nii
+*.nii.gz
+__pycache__/
+*.pyc

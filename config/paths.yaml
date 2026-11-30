@@ -1,0 +1,20 @@
+# All data locations. Paths are relative to the project root (the folder that contains config/).
+dirs:
+  raw_adni: data/raw/adni
+  interim: data/interim
+  processed: data/processed
+  predictions: outputs/predictions
+  metrics: outputs/metrics
+  figures: outputs/figures
+
+# Raw ADNI files, relative to dirs.raw_adni. To use a newer download, change the date in the file names here.
+raw_files:
+  dxsum: labels/DXSUM_24Nov2026.csv
+  ptdemog: demographics/PTDEMOG_24Nov2026.csv
+  cdr: cognitive/CDR_24Nov2026.csv
+  mmse: cognitive/MMSE_24Nov2026.csv
+  faq: cognitive/FAQ_24Nov2026.csv
+  adas: cognitive/ADAS_24Nov2026.csv
+  cognitive_composites: merged/csv/ADSP_PHC_COGN.csv
+  apoe: merged/csv/APOERES.csv
+  freesurfer: merged/csv/ADSP_PHC_T1_FS.csv
