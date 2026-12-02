@@ -1,0 +1,577 @@
+{
+  "NOTE": "PILOT, n=402 (134 CN / 134 MCI / 134 Dementia, ADNI1-era T1). Class-balanced by design, so balanced accuracy/AUC are not comparable to the 2,946-participant prototype and not population estimates. CIs: percentile bootstrap (1000) over participants of out-of-fold predictions.",
+  "n": 402,
+  "dx_counts": {
+    "Dementia": 134,
+    "MCI": 134,
+    "CN": 134
+  },
+  "phase_counts": {
+    "ADNI1": 397,
+    "ADNI3": 4,
+    "ADNIGO": 1
+  },
+  "missing_rate": {
+    "AGE": 0.0,
+    "MALE": 0.0,
+    "EDUC": 0.0,
+    "APOE4": 0.0,
+    "FAQ": 0.005,
+    "ADAS13": 0.01,
+    "MEM": 0.002,
+    "EXF": 0.0,
+    "LAN": 0.0,
+    "VSP": 0.002,
+    "HIPPO_ICV": 0.062,
+    "VENT_ICV": 0.062
+  },
+  "features": {
+    "tabular": [
+      "AGE",
+      "MALE",
+      "EDUC",
+      "APOE4",
+      "FAQ",
+      "ADAS13",
+      "MEM",
+      "EXF",
+      "LAN",
+      "VSP"
+    ],
+    "fs_volumes": [
+      "HIPPO_ICV",
+      "VENT_ICV"
+    ],
+    "mri": "64 frozen SFCN embedding dims + SFCN brain age",
+    "sens_demog_apoe": [
+      "AGE",
+      "MALE",
+      "EDUC",
+      "APOE4"
+    ]
+  },
+  "leakage_checks": {
+    "one_row_per_participant": true,
+    "folds_split_by": "participant (RID)",
+    "excluded_from_task1_models": [
+      "CDR",
+      "CDRSB",
+      "MMSE"
+    ],
+    "caveat": "ADNI1 entry criteria also used Logical Memory II, which feeds the MEM composite, and FAQ/ADAS13 track severity: tabular arms remain partly circular. The sens_demog_apoe arms avoid all cognitive tests."
+  },
+  "mri_qc": {
+    "registration_corr_to_template": {
+      "min": 0.8217753546343706,
+      "p05": 0.8535589223372388,
+      "median": 0.8921851379296244
+    },
+    "sfcn_brain_age_vs_age_r": 0.603722583707084,
+    "sfcn_brain_age_gap_mean_by_dx": {
+      "CN": -5.37,
+      "Dementia": -4.99,
+      "MCI": -4.65
+    },
+    "sfcn_note": "SFCN age bins are 42-82 y (UK Biobank); ADNI participants up to ~90 y saturate.",
+    "lowest_5_registration_corr": [
+      0.822,
+      0.826,
+      0.833,
+      0.833,
+      0.834
+    ]
+  },
+  "task1": {
+    "tabular_only": {
+      "balanced_acc": {
+        "mean": 0.7595533141080759,
+        "ci95": [
+          0.719633377959672,
+          0.7957943277934526
+        ]
+      },
+      "macro_auc": {
+        "mean": 0.9126379108785685,
+        "ci95": [
+          0.8904798733545524,
+          0.9324015976916806
+        ]
+      },
+      "point": {
+        "balanced_acc": 0.7587064676616916,
+        "macro_auc": 0.9123691245266207
+      }
+    },
+    "fs_volumes_only": {
+      "balanced_acc": {
+        "mean": 0.530680314278237,
+        "ci95": [
+          0.48051599283327273,
+          0.5779927447045459
+        ]
+      },
+      "macro_auc": {
+        "mean": 0.6860172903492208,
+        "ci95": [
+          0.6442652115006363,
+          0.7284506597837695
+        ]
+      },
+      "point": {
+        "balanced_acc": 0.5298507462686567,
+        "macro_auc": 0.6856018415385758
+      }
+    },
+    "mri_only_sfcn": {
+      "balanced_acc": {
+        "mean": 0.42833732523589846,
+        "ci95": [
+          0.3806488858963329,
+          0.4735321726792941
+        ]
+      },
+      "macro_auc": {
+        "mean": 0.5970893113644572,
+        "ci95": [
+          0.5560359890275742,
+          0.6373723048559999
+        ]
+      },
+      "point": {
+        "balanced_acc": 0.42786069651741293,
+        "macro_auc": 0.5965229821044034
+      }
+    },
+    "mri_tabular": {
+      "balanced_acc": {
+        "mean": 0.7623438332523123,
+        "ci95": [
+          0.7216907036936518,
+          0.8004118633566136
+        ]
+      },
+      "macro_auc": {
+        "mean": 0.904731177902018,
+        "ci95": [
+          0.8821868649669966,
+          0.9264716025691633
+        ]
+      },
+      "point": {
+        "balanced_acc": 0.7611940298507464,
+        "macro_auc": 0.9044887502784583
+      }
+    },
+    "ref_tabular_fs_prototype_set": {
+      "balanced_acc": {
+        "mean": 0.733531708591827,
+        "ci95": [
+          0.6914469811053612,
+          0.7753566342868102
+        ]
+      },
+      "macro_auc": {
+        "mean": 0.900239892141487,
+        "ci95": [
+          0.8773103757223205,
+          0.9217673905801153
+        ]
+      },
+      "point": {
+        "balanced_acc": 0.7338308457711443,
+        "macro_auc": 0.9002004900868791
+      }
+    },
+    "sens_demog_apoe": {
+      "balanced_acc": {
+        "mean": 0.40971689356169827,
+        "ci95": [
+          0.360687849427896,
+          0.4580891303807618
+        ]
+      },
+      "macro_auc": {
+        "mean": 0.6075932725066493,
+        "ci95": [
+          0.5657191261453052,
+          0.6462016219621145
+        ]
+      },
+      "point": {
+        "balanced_acc": 0.41044776119402987,
+        "macro_auc": 0.6077634216974828
+      }
+    },
+    "sens_demog_apoe_mri": {
+      "balanced_acc": {
+        "mean": 0.48525082904195843,
+        "ci95": [
+          0.436453485513541,
+          0.5305257405712596
+        ]
+      },
+      "macro_auc": {
+        "mean": 0.6526493009586525,
+        "ci95": [
+          0.614220751382639,
+          0.6914838693481216
+        ]
+      },
+      "point": {
+        "balanced_acc": 0.48507462686567165,
+        "macro_auc": 0.6520754436771367
+      }
+    },
+    "mri_only_cnn_scratch": {
+      "balanced_acc": {
+        "mean": 0.3608184886297116,
+        "ci95": [
+          0.3291120174279335,
+          0.38976741277688887
+        ]
+      },
+      "macro_auc": {
+        "mean": 0.5407276508333718,
+        "ci95": [
+          0.4987758564207971,
+          0.5789021535275124
+        ]
+      },
+      "point": {
+        "balanced_acc": 0.3606965174129353,
+        "macro_auc": 0.5400051978911412
+      },
+      "label": "FALLBACK: small 3D CNN trained from scratch per fold on 2 mm volumes, fixed 40 epochs, single seed"
+    }
+  },
+  "task1_paired_differences": {
+    "mri_tabular minus tabular_only": {
+      "balanced_acc": {
+        "mean": 0.002790519144236325,
+        "ci95": [
+          -0.033693526810258966,
+          0.03954969955812976
+        ],
+        "p_boot_le_0": 0.433
+      },
+      "macro_auc": {
+        "mean": -0.007906732976550597,
+        "ci95": [
+          -0.02146322260837285,
+          0.006418706159696668
+        ],
+        "p_boot_le_0": 0.859
+      }
+    },
+    "mri_only_sfcn minus fs_volumes_only": {
+      "balanced_acc": {
+        "mean": -0.10234298904233859,
+        "ci95": [
+          -0.15959970303074006,
+          -0.0372771017374342
+        ],
+        "p_boot_le_0": 0.998
+      },
+      "macro_auc": {
+        "mean": -0.0889279789847635,
+        "ci95": [
+          -0.14036742304768746,
+          -0.03612123433335792
+        ],
+        "p_boot_le_0": 1.0
+      }
+    },
+    "sens_demog_apoe_mri minus sens_demog_apoe": {
+      "balanced_acc": {
+        "mean": 0.07553393548026018,
+        "ci95": [
+          0.01820634136854118,
+          0.13039118261232857
+        ],
+        "p_boot_le_0": 0.007
+      },
+      "macro_auc": {
+        "mean": 0.04505602845200318,
+        "ci95": [
+          -5.098600013416476e-05,
+          0.08866562381794801
+        ],
+        "p_boot_le_0": 0.026
+      }
+    },
+    "mri_only_sfcn minus mri_only_cnn_scratch": {
+      "balanced_acc": {
+        "mean": 0.06751883660618678,
+        "ci95": [
+          0.009292154196840178,
+          0.12108837579158603
+        ],
+        "p_boot_le_0": 0.013
+      },
+      "macro_auc": {
+        "mean": 0.05636166053108541,
+        "ci95": [
+          0.003929445333174242,
+          0.11349527337483103
+        ],
+        "p_boot_le_0": 0.021
+      }
+    }
+  },
+  "task1_repeated_cv_5x5": {
+    "tabular_only": {
+      "balanced_acc": {
+        "mean": 0.7562189054726367,
+        "ci95": [
+          0.7445273631840796,
+          0.7636815920398009
+        ]
+      },
+      "macro_auc": {
+        "mean": 0.9049695552090296,
+        "ci95": [
+          0.9033981213336304,
+          0.9069976609489865
+        ]
+      }
+    },
+    "fs_volumes_only": {
+      "balanced_acc": {
+        "mean": 0.5034825870646766,
+        "ci95": [
+          0.4813432835820896,
+          0.5233830845771145
+        ]
+      },
+      "macro_auc": {
+        "mean": 0.6777641642533601,
+        "ci95": [
+          0.662912118511918,
+          0.6915432167520605
+        ]
+      }
+    },
+    "mri_only_sfcn": {
+      "balanced_acc": {
+        "mean": 0.4134328358208955,
+        "ci95": [
+          0.39552238805970147,
+          0.4303482587064677
+        ]
+      },
+      "macro_auc": {
+        "mean": 0.5948800772258112,
+        "ci95": [
+          0.5850569911635851,
+          0.611321192544739
+        ]
+      }
+    },
+    "mri_tabular": {
+      "balanced_acc": {
+        "mean": 0.762686567164179,
+        "ci95": [
+          0.75,
+          0.7711442786069652
+        ]
+      },
+      "macro_auc": {
+        "mean": 0.9012363555357542,
+        "ci95": [
+          0.8971977797579267,
+          0.9060434766466177
+        ]
+      }
+    },
+    "ref_tabular_fs_prototype_set": {
+      "balanced_acc": {
+        "mean": 0.7482587064676617,
+        "ci95": [
+          0.7325870646766169,
+          0.7689054726368159
+        ]
+      },
+      "macro_auc": {
+        "mean": 0.8995006311724957,
+        "ci95": [
+          0.8957544367713671,
+          0.9040330066087475
+        ]
+      }
+    },
+    "sens_demog_apoe": {
+      "balanced_acc": {
+        "mean": 0.4343283582089552,
+        "ci95": [
+          0.4261194029850746,
+          0.44427860696517407
+        ]
+      },
+      "macro_auc": {
+        "mean": 0.6175540209400758,
+        "ci95": [
+          0.614033377886686,
+          0.619921845993911
+        ]
+      }
+    },
+    "sens_demog_apoe_mri": {
+      "balanced_acc": {
+        "mean": 0.482089552238806,
+        "ci95": [
+          0.45945273631840794,
+          0.49975124378109453
+        ]
+      },
+      "macro_auc": {
+        "mean": 0.665478577262939,
+        "ci95": [
+          0.6492955001113835,
+          0.675117880745526
+        ]
+      }
+    }
+  },
+  "task1_confusion_mri_tabular": [
+    [
+      120,
+      14,
+      0
+    ],
+    [
+      25,
+      78,
+      31
+    ],
+    [
+      0,
+      26,
+      108
+    ]
+  ],
+  "task1_rule_layer": {
+    "tabular_only": {
+      "rule_layer_balanced_acc": 0.9104477611940299,
+      "rule_applicable": 402,
+      "dementia_with_CDR_0.5": 65,
+      "disagreements": 103,
+      "disagreement_rate": 0.2562189054726368,
+      "rule_correct_when_flagged": 0.7961165048543689,
+      "ml_correct_when_flagged": 0.20388349514563106
+    },
+    "mri_tabular": {
+      "rule_layer_balanced_acc": 0.9104477611940299,
+      "rule_applicable": 402,
+      "dementia_with_CDR_0.5": 65,
+      "disagreements": 98,
+      "disagreement_rate": 0.24378109452736318,
+      "rule_correct_when_flagged": 0.8061224489795918,
+      "ml_correct_when_flagged": 0.19387755102040816
+    }
+  },
+  "task2": {
+    "n": 134,
+    "converters": 50,
+    "stable": 84,
+    "note": "134 MCI only: CIs are wide; treat as a feasibility check.",
+    "features_tabular": [
+      "AGE",
+      "MALE",
+      "EDUC",
+      "APOE4",
+      "MMSE",
+      "CDR",
+      "CDRSB",
+      "FAQ",
+      "ADAS13",
+      "MEM",
+      "EXF",
+      "LAN",
+      "VSP"
+    ],
+    "auc": {
+      "tabular_only": {
+        "mean": 0.698276280189002,
+        "ci95": [
+          0.5985726159449346,
+          0.7886577684817545
+        ],
+        "point": 0.6976190476190476
+      },
+      "fs_volumes_only": {
+        "mean": 0.7152203980142285,
+        "ci95": [
+          0.618797812740081,
+          0.8071826040616406
+        ],
+        "point": 0.7165476190476191
+      },
+      "mri_only_sfcn": {
+        "mean": 0.6750356678274922,
+        "ci95": [
+          0.5797901009663996,
+          0.7605631915687623
+        ],
+        "point": 0.6764285714285715
+      },
+      "mri_tabular": {
+        "mean": 0.7748181254762886,
+        "ci95": [
+          0.6878691476590636,
+          0.8539985326485693
+        ],
+        "point": 0.774047619047619
+      },
+      "mri_tabular_hybrid_rules": {
+        "mean": 0.7704132068297153,
+        "ci95": [
+          0.6851499704491726,
+          0.847781853890258
+        ],
+        "point": 0.7697619047619048
+      },
+      "rules_only_score": {
+        "mean": 0.7149567354338776,
+        "ci95": [
+          0.6316331018518518,
+          0.799472799256665
+        ],
+        "point": 0.7148809523809524
+      }
+    },
+    "mri_tabular_minus_tabular_auc": {
+      "mean": 0.0765418452872867,
+      "ci95": [
+        0.010082340413453955,
+        0.1477279919447642
+      ],
+      "p_boot_le_0": 0.016
+    },
+    "conversion_rate_by_rule_score": {
+      "0": {
+        "rate": 0.08333333333333333,
+        "n": 24
+      },
+      "1": {
+        "rate": 0.3333333333333333,
+        "n": 45
+      },
+      "2": {
+        "rate": 0.32,
+        "n": 25
+      },
+      "3": {
+        "rate": 0.5769230769230769,
+        "n": 26
+      },
+      "4": {
+        "rate": 0.6666666666666666,
+        "n": 12
+      },
+      "5": {
+        "rate": 1.0,
+        "n": 2
+      }
+    }
+  }
+}

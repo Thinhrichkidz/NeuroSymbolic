@@ -18,3 +18,10 @@ raw_files:
   cognitive_composites: merged/csv/ADSP_PHC_COGN.csv
   apoe: merged/csv/APOERES.csv
   freesurfer: merged/csv/ADSP_PHC_T1_FS.csv
+
+# MRI pilot (402 ADNI1 T1 scans). Paths relative to the project root; all are gitignored.
+mri:
+  scans: ADNI1_T1_pilot_402                              # IDA download: ADNI/<PTID>/<proc>/<date>/I<id>/*.nii
+  pilot_list: data/raw/adni/imaging/mri_pilot_list.csv   # Subject ID, RID, DX_BL, CONV24, Image ID
+  work: data/interim/mri                                 # skull-stripped + registered volumes, embeddings (cache)
+  sfcn_weights: data/external/sfcn/run_20190719_00_epoch_best_mae.p

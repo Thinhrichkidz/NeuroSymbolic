@@ -13,3 +13,7 @@ MANIFEST.csv
 *.nii.gz
 __pycache__/
 *.pyc
+# MRI pilot: NIfTI scans and IDA metadata XML (contain per-participant MMSE/CDR/APOE)
+ADNI1_T1_pilot_402*/
+*.xml
+.venv/
