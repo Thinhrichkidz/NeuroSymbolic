@@ -28,6 +28,11 @@ def boot(rng, y, p, metric):
     return ci(out)
 
 
+def boot_diff(rng, y, pa, pb, metric):
+    """Paired bootstrap of metric(a) - metric(b): boot hands the metric resampled row indices."""
+    return boot(rng, y, np.arange(len(y)), lambda yy, i: metric(yy, pa[i]) - metric(yy, pb[i]))
+
+
 def uncertainty(t1, y1, t2, y2, p1_all, p1_no, rule_final, score, p_gbm, p_hyb, fig_path):
     rng = np.random.default_rng(SEED)
     unc = {"bootstrap_seed42": {}, "repeated_cv_5x5": {}}

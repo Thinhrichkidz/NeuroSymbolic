@@ -1,0 +1,240 @@
+{
+  "note": "values are [point, ci95_low, ci95_high]; phase = baseline phase; one row per participant",
+  "task1_train_ADNI1": {
+    "train_phases": [
+      "ADNI1"
+    ],
+    "n_train": 819,
+    "train_balanced_acc": 1.0,
+    "ADNIGO": {
+      "n": 129,
+      "dx_counts": {
+        "MCI": 128,
+        "CN": 1
+      },
+      "ml_agreement_with_rule_rate": 0.6821705426356589,
+      "flagged": 41,
+      "rule_correct_when_flagged": 0.975609756097561,
+      "ml_correct_when_flagged": 0.024390243902439025,
+      "note": "class missing in test group: balanced acc/AUC undefined; overall accuracy only",
+      "ml_accuracy": 0.6821705426356589,
+      "rule_accuracy": 0.9844961240310077
+    },
+    "ADNI2": {
+      "n": 782,
+      "dx_counts": {
+        "MCI": 341,
+        "CN": 293,
+        "Dementia": 148
+      },
+      "ml_agreement_with_rule_rate": 0.7225063938618925,
+      "flagged": 217,
+      "rule_correct_when_flagged": 0.9216589861751152,
+      "ml_correct_when_flagged": 0.07834101382488479,
+      "ml_balanced_acc": [
+        0.7225511194739423,
+        0.6897577820658592,
+        0.754321107780566
+      ],
+      "ml_macro_auc": [
+        0.8780155968509509,
+        0.85713634363478,
+        0.8964407691395904
+      ],
+      "rule_balanced_acc": [
+        0.9193532156760166,
+        0.8969087324881239,
+        0.942733984566389
+      ]
+    },
+    "ADNI3": {
+      "n": 684,
+      "dx_counts": {
+        "CN": 374,
+        "MCI": 237,
+        "Dementia": 73
+      },
+      "ml_agreement_with_rule_rate": 0.7017543859649122,
+      "flagged": 204,
+      "rule_correct_when_flagged": 0.9068627450980392,
+      "ml_correct_when_flagged": 0.08823529411764706,
+      "ml_balanced_acc": [
+        0.6943655488163286,
+        0.6480904086527016,
+        0.7395555349509588
+      ],
+      "ml_macro_auc": [
+        0.8691883077438151,
+        0.8460647361382954,
+        0.8925725941671474
+      ],
+      "rule_balanced_acc": [
+        0.8921157020484839,
+        0.8554843321975069,
+        0.9261725361207273
+      ]
+    },
+    "ADNI4": {
+      "n": 532,
+      "dx_counts": {
+        "CN": 299,
+        "MCI": 184,
+        "Dementia": 49
+      },
+      "ml_agreement_with_rule_rate": 0.60075329566855,
+      "flagged": 212,
+      "rule_correct_when_flagged": 0.910377358490566,
+      "ml_correct_when_flagged": 0.08018867924528301,
+      "ml_balanced_acc": [
+        0.6309836643687575,
+        0.575809838492359,
+        0.6830911196910665
+      ],
+      "ml_macro_auc": [
+        0.8071324458152024,
+        0.7760694613447241,
+        0.8357914139285758
+      ],
+      "rule_balanced_acc": [
+        0.89267513025277,
+        0.8477331734500736,
+        0.9335394642479704
+      ]
+    }
+  },
+  "task1_train_ADNI1_GO_2": {
+    "train_phases": [
+      "ADNI1",
+      "ADNIGO",
+      "ADNI2"
+    ],
+    "n_train": 1730,
+    "train_balanced_acc": 1.0,
+    "ADNI3": {
+      "n": 684,
+      "dx_counts": {
+        "CN": 374,
+        "MCI": 237,
+        "Dementia": 73
+      },
+      "ml_agreement_with_rule_rate": 0.6885964912280702,
+      "flagged": 213,
+      "rule_correct_when_flagged": 0.8967136150234741,
+      "ml_correct_when_flagged": 0.10328638497652583,
+      "ml_balanced_acc": [
+        0.7004481106828132,
+        0.6523634404993205,
+        0.7431605791675535
+      ],
+      "ml_macro_auc": [
+        0.8737473268124853,
+        0.8505951854310945,
+        0.8948102900678656
+      ],
+      "rule_balanced_acc": [
+        0.8921157020484839,
+        0.857761001203722,
+        0.9251499323176394
+      ]
+    },
+    "ADNI4": {
+      "n": 532,
+      "dx_counts": {
+        "CN": 299,
+        "MCI": 184,
+        "Dementia": 49
+      },
+      "ml_agreement_with_rule_rate": 0.5706214689265536,
+      "flagged": 228,
+      "rule_correct_when_flagged": 0.9298245614035088,
+      "ml_correct_when_flagged": 0.05701754385964912,
+      "ml_balanced_acc": [
+        0.6005790275976611,
+        0.5458792434386791,
+        0.65661366308496
+      ],
+      "ml_macro_auc": [
+        0.778332220007583,
+        0.7461857942251978,
+        0.8050578893459913
+      ],
+      "rule_balanced_acc": [
+        0.89267513025277,
+        0.8505988531646382,
+        0.9326104576701104
+      ]
+    }
+  },
+  "task2_train_ADNI1": {
+    "train_phases": [
+      "ADNI1"
+    ],
+    "n_train": 340,
+    "converters_train": 118,
+    "ADNI2": {
+      "n": 285,
+      "converters": 53,
+      "auc_rules_only": [
+        0.7961532205595315,
+        0.7280546830805047,
+        0.8536221100221993
+      ],
+      "auc_gbm": [
+        0.8736987638256344,
+        0.8221167686001742,
+        0.9224846774742906
+      ]
+    },
+    "GO_3_4_pooled": {
+      "n": 315,
+      "converters": 32,
+      "auc_rules_only": [
+        0.85098277385159,
+        0.7708995421612043,
+        0.9155107139400476
+      ],
+      "auc_gbm": [
+        0.8530256183745583,
+        0.7654072120559013,
+        0.9223736319856777
+      ]
+    }
+  },
+  "task1_train_ADNI1_GO_2_3": {
+    "train_phases": [
+      "ADNI1",
+      "ADNIGO",
+      "ADNI2",
+      "ADNI3"
+    ],
+    "n_train": 2414,
+    "train_balanced_acc": 1.0,
+    "ADNI4": {
+      "n": 532,
+      "dx_counts": {
+        "CN": 299,
+        "MCI": 184,
+        "Dementia": 49
+      },
+      "ml_agreement_with_rule_rate": 0.6817325800376648,
+      "flagged": 169,
+      "rule_correct_when_flagged": 0.8757396449704142,
+      "ml_correct_when_flagged": 0.10650887573964497,
+      "ml_balanced_acc": [
+        0.6904363752189839,
+        0.6392628142880249,
+        0.7367679716510058
+      ],
+      "ml_macro_auc": [
+        0.8474527621402804,
+        0.8192819465334034,
+        0.8739349386391804
+      ],
+      "rule_balanced_acc": [
+        0.8908635360498716,
+        0.847539322327456,
+        0.9312833794874429
+      ]
+    }
+  }
+}

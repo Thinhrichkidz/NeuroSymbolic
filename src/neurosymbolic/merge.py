@@ -76,3 +76,19 @@ def build_baseline(raw):
     df.loc[mci & (df.n_dem > 0), "CONV24"] = 1
     df.loc[mci & df.n_dem.isna() & (df.last_fu >= 22 * 30.44), "CONV24"] = 0
     return df.drop(columns=["n_dem", "BIRTH", "SEX_RAW"], errors="ignore")
+
+
+def fs_regions(raw, base):
+    """All ComBat-harmonised FreeSurfer regional measures as FSR_* columns, from the scan nearest the baseline visit
+    within 180 days (same matching as build_baseline). Volumes are divided by ICV (x1000); thickness (mm) and the
+    *_to_eTIV ratios are kept as they are. One row per base RID."""
+    fs = rd(raw["freesurfer"]).dropna(subset=["RID", "PHC_SCANDATE"])
+    icv = fs.EstimatedTotalIntraCranialVol_combat
+    cols = [c for c in fs.columns if c.endswith("_combat") and c != "EstimatedTotalIntraCranialVol_combat"]
+    out = pd.DataFrame({"FSR_" + c.removesuffix("_combat"):
+                        fs[c] if ("thickness" in c or "_to_eTIV" in c) else fs[c] / icv * 1000 for c in cols})
+    out["RID"], out["SCAN"] = fs.RID.astype("int64"), pd.to_datetime(fs.PHC_SCANDATE)
+    b = base[["RID", "BL_DATE"]].astype({"RID": "int64"}).sort_values("BL_DATE")
+    r = pd.merge_asof(b, out.sort_values("SCAN"), left_on="BL_DATE", right_on="SCAN", by="RID",
+                      direction="nearest", tolerance=pd.Timedelta(days=180))
+    return r.drop(columns=["BL_DATE", "SCAN"])

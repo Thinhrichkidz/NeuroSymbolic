@@ -48,7 +48,196 @@
         145,
         317
       ]
-    ]
+    ],
+    "rule_layer_no_CDR_MMSE": {
+      "note": "CI = bootstrap mean + 95% percentile interval; diff = paired bootstrap rule minus ML (ML = GBM w/o CDR+MMSE)",
+      "petersen": {
+        "rule_applicable": 2828,
+        "rules_fired": {
+          "N1 no cognitive impairment & FAQ<9 -> CN": 1344,
+          "N3 cognitive impairment & FAQ<9 -> MCI": 1042,
+          "N2 cognitive impairment & FAQ>=9 -> Dementia": 442,
+          "N0 missing data": 90,
+          "N4 no cognitive impairment but FAQ>=9 -> conflict, defer": 28
+        },
+        "with_ML_fallback": {
+          "balanced_acc": 0.6826824909039203,
+          "ci": {
+            "mean": 0.6825452225706642,
+            "ci95": [
+              0.6657877002412875,
+              0.6998310613443238
+            ]
+          },
+          "diff_vs_ML": {
+            "mean": -0.05302596255365515,
+            "ci95": [
+              -0.06957627962943778,
+              -0.034915799662324665
+            ]
+          }
+        },
+        "applicable_only": {
+          "n": 2828,
+          "rule_balanced_acc": 0.678471902133953,
+          "ml_balanced_acc": 0.7346865391465079,
+          "diff_vs_ML": {
+            "mean": -0.056445759836511455,
+            "ci95": [
+              -0.07263538960362663,
+              -0.03753117704181681
+            ]
+          }
+        },
+        "confusion_rule_applicable": [
+          [
+            900,
+            280,
+            1
+          ],
+          [
+            437,
+            650,
+            115
+          ],
+          [
+            7,
+            112,
+            326
+          ]
+        ],
+        "consistency": {
+          "disagreements": 787,
+          "disagreement_rate": 0.27828854314002827,
+          "rule_correct_when_flagged": 0.34561626429479037,
+          "ml_correct_when_flagged": 0.6429479034307497
+        }
+      },
+      "jak_bondi": {
+        "rule_applicable": 2790,
+        "rules_fired": {
+          "N1 no cognitive impairment & FAQ<9 -> CN": 1585,
+          "N3 cognitive impairment & FAQ<9 -> MCI": 801,
+          "N2 cognitive impairment & FAQ>=9 -> Dementia": 404,
+          "N0 missing data": 90,
+          "N4 no cognitive impairment but FAQ>=9 -> conflict, defer": 66
+        },
+        "with_ML_fallback": {
+          "balanced_acc": 0.6842263868510464,
+          "ci": {
+            "mean": 0.6847706030369423,
+            "ci95": [
+              0.667241186156543,
+              0.7011783948908663
+            ]
+          },
+          "diff_vs_ML": {
+            "mean": -0.05107926077002701,
+            "ci95": [
+              -0.06734776900887546,
+              -0.03272126473755227
+            ]
+          }
+        },
+        "applicable_only": {
+          "n": 2790,
+          "rule_balanced_acc": 0.6807910989320152,
+          "ml_balanced_acc": 0.7381180821962112,
+          "diff_vs_ML": {
+            "mean": -0.05767160820283973,
+            "ci95": [
+              -0.07574423986200292,
+              -0.0389756199518091
+            ]
+          }
+        },
+        "confusion_rule_applicable": [
+          [
+            1018,
+            162,
+            0
+          ],
+          [
+            546,
+            541,
+            95
+          ],
+          [
+            21,
+            98,
+            309
+          ]
+        ],
+        "consistency": {
+          "disagreements": 781,
+          "disagreement_rate": 0.2799283154121864,
+          "rule_correct_when_flagged": 0.3444302176696543,
+          "ml_correct_when_flagged": 0.6274007682458387
+        }
+      },
+      "petersen_no_MEM": {
+        "rule_applicable": 2758,
+        "rules_fired": {
+          "N1 no cognitive impairment & FAQ<9 -> CN": 1607,
+          "N3 cognitive impairment & FAQ<9 -> MCI": 779,
+          "N2 cognitive impairment & FAQ>=9 -> Dementia": 372,
+          "N4 no cognitive impairment but FAQ>=9 -> conflict, defer": 98,
+          "N0 missing data": 90
+        },
+        "with_ML_fallback": {
+          "balanced_acc": 0.6417208848892575,
+          "ci": {
+            "mean": 0.6414471567106816,
+            "ci95": [
+              0.622000434448721,
+              0.6601111460603398
+            ]
+          },
+          "diff_vs_ML": {
+            "mean": -0.09422883153639502,
+            "ci95": [
+              -0.11145369478036299,
+              -0.07603180329534247
+            ]
+          }
+        },
+        "applicable_only": {
+          "n": 2758,
+          "rule_balanced_acc": 0.6326381443049578,
+          "ml_balanced_acc": 0.7356663792254038,
+          "diff_vs_ML": {
+            "mean": -0.10229488494074912,
+            "ci95": [
+              -0.12203957419804709,
+              -0.08294180807925126
+            ]
+          }
+        },
+        "confusion_rule_applicable": [
+          [
+            945,
+            235,
+            1
+          ],
+          [
+            633,
+            454,
+            81
+          ],
+          [
+            29,
+            90,
+            290
+          ]
+        ],
+        "consistency": {
+          "disagreements": 959,
+          "disagreement_rate": 0.3477157360406091,
+          "rule_correct_when_flagged": 0.28779979144942647,
+          "ml_correct_when_flagged": 0.6798748696558915
+        }
+      }
+    }
   },
   "task2": {
     "n": 940,
@@ -57,6 +246,14 @@
     "auc_rules_only": 0.7973644985997019,
     "auc_gbm": 0.860558381402437,
     "auc_hybrid": 0.860558381402437,
+    "auc_rules_only_no_MMSE": 0.7746188448710323,
+    "auc_rules_only_no_MMSE_ci": {
+      "mean": 0.7749180524379276,
+      "ci95": [
+        0.7368767458649533,
+        0.8089356862456463
+      ]
+    },
     "conversion_rate_by_rule_score": {
       "0": {
         "rate": 0.023255813953488372,
