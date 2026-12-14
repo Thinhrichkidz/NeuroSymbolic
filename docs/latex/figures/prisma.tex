@@ -1,0 +1,30 @@
+% PRISMA 2020-style flow diagram. Numbers come from the Methodology section:
+%   17,161 = sum of the 8 search rows in the search table; 82 = 79 unique records + 3 overlaps matched to existing IDs.
+% Boxes with a dashed grey border are counts that were NOT recorded in the project notes. Replace the text if you find them.
+\usetikzlibrary{positioning,fit,arrows.meta,calc}
+\begin{tikzpicture}[
+  font=\footnotesize, node distance=14mm and 6mm,
+  box/.style={draw=black!70, rounded corners=1.5pt, fill=white, text width=4.7cm, align=center, inner sep=4pt, minimum height=14mm},
+  wide/.style={box, text width=9.8cm},
+  tbc/.style={box, draw=black!50, dashed, fill=black!4},
+  side/.style={box, text width=3.9cm},
+  phase/.style={draw=none, fill=accent!85, text=white, rotate=90, font=\footnotesize\bfseries, inner sep=3pt, minimum height=5mm},
+  arr/.style={-{Stealth[length=5pt]}, thick, black!70}]
+\node[box] (a) {Records identified from WSU Library searches\\ 8 search strings,\\ \textbf{n = 17,161} results displayed};
+\node[tbc, right=of a] (b) {Records identified from the teammate's research list\\ \textbf{n = not recorded}};
+\node[wide, below=14mm of $(a.south)!0.5!(b.south)$] (c) {Records selected for the comparison workbook (both lists combined)\\ \textbf{n = 82}};
+\node[side, right=6mm of c] (d) {Duplicates matched to existing workbook IDs (P16$\to$P12, P20$\to$P09, P43$\to$P32)\\ \textbf{n = 3}};
+\node[wide, below=14mm of c] (e) {Unique records screened (titles, abstracts and available article text)\\ \textbf{n = 79}};
+\node[tbc, side, right=6mm of e] (f) {Records excluded at screening (criteria in the inclusion table)\\ \textbf{n = not recorded}};
+\node[wide, below=9mm of e, fill=accent!8] (g) {Study records included in the survey (P01--P79)\\ \textbf{n = 79}\\[1pt] Core 9 $\cdot$ High 8 $\cdot$ Supporting 14 $\cdot$ Background 48};
+\draw[arr] (a.south) -- (a.south |- c.north);
+\draw[arr] (b.south) -- (b.south |- c.north);
+\draw[arr] (c) -- (d);
+\draw[arr] (c) -- (e);
+\draw[arr] (e) -- (f);
+\draw[arr] (e) -- (g);
+\coordinate (x0) at ($(a.west)+(-6mm,0)$);
+\node[phase, minimum width=45mm] at (x0 |- {$(a.north)!0.5!(c.south)$}) {Identification};
+\node[phase, minimum width=13mm] at (x0 |- e) {Screening};
+\node[phase, minimum width=17mm] at (x0 |- g) {Included};
+\end{tikzpicture}

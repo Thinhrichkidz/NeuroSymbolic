@@ -1,0 +1,10 @@
+% Data copied from the Word chart (chart3.xml). Edit numbers here.
+\begin{tikzpicture}
+\begin{axis}[xbar, width=0.75\linewidth, height=6.6cm,
+  y dir=reverse, symbolic y coords={{Explainable AI (XAI)},{Multimodal learning},{Foundation models},{Neuro-symbolic AI},{Explicit rule-based reasoning},{Knowledge graphs / ontologies}}, ytick=data,
+  xmin=0, xlabel={Number of entries}, enlarge y limits=0.15, axis x line*=bottom, axis y line*=left,
+  nodes near coords, nodes near coords align=horizontal, bar width=9pt,
+  tick label style={font=\small}, every node near coord/.append style={font=\small}]
+\addplot[fill=accent, draw=none] coordinates {(32,{Explainable AI (XAI)}) (32,{Multimodal learning}) (14,{Foundation models}) (13,{Neuro-symbolic AI}) (9,{Explicit rule-based reasoning}) (5,{Knowledge graphs / ontologies})};
+\end{axis}
+\end{tikzpicture}
