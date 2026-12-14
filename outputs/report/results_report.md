@@ -1,6 +1,6 @@
 # Results report: explainable neuro-symbolic models for dementia prediction (ADNI)
 
-Generated 2026-12-04 by `scripts/make_report.py` from `outputs/metrics/*.json`. All numbers come from code that was run; rerun `outputs/logs/rerun_all.sh` then this script to refresh. Aggregate results only: ADNI data use agreement forbids sharing participant-level data.
+Generated 2026-12-14 by `scripts/make_report.py` from `outputs/metrics/*.json`. All numbers come from code that was run; run `bash scripts/rerun_all.sh` to refresh. Aggregate results only: ADNI data use agreement forbids sharing participant-level data.
 
 ## 1. Framework and what each part shows
 
@@ -46,7 +46,17 @@ R1 CDR = 0 -> CN; R2 CDR >= 1 -> Dementia; R3 CDR = 0.5 & MMSE <= 23 -> Dementia
 
 ### 3.3 Neuro-symbolic consistency check
 
-ML (without CDR/MMSE) disagrees with the rules for 721 participants (24.5%). Among flagged cases the rule is right 89.3% and ML 10.3%. A flag therefore marks cases worth clinical review.
+ML (without CDR/MMSE) disagrees with the rules for 721 participants (24.5%). Among flagged cases the rule is right 89.3% and ML 10.3%. This is circular: R1-R4 use CDR/MMSE, which define the ADNI diagnosis, while the ML model is denied them. The fair comparison follows.
+
+**Non-circular rule layer (no CDR/MMSE/CDR-SB).** NIA-AA logic: cognitive impairment = domain composite z <= cut-off vs CN norms of the training fold; functional impairment = FAQ >= 9. No impairment -> CN; impairment -> MCI; impairment + FAQ >= 9 -> Dementia; otherwise defer to ML. Variants fixed in advance; same participant folds as ML.
+
+| variant | applicable | bacc with ML fallback [95% CI] | rule minus ML [95% CI] | flags | rule / ML right when flagged |
+|---|---|---|---|---|---|
+| petersen | 2828 | 0.683 [0.666, 0.700] | -0.053 [-0.070, -0.035] | 787 | 34.6% / 64.3% |
+| jak_bondi | 2790 | 0.684 [0.667, 0.701] | -0.051 [-0.067, -0.033] | 781 | 34.4% / 62.7% |
+| petersen_no_MEM | 2758 | 0.642 [0.622, 0.660] | -0.094 [-0.111, -0.076] | 959 | 28.8% / 68.0% |
+
+With a fair rule layer, rules are about 5 points worse than ML and, when they disagree, ML is right about twice as often. The rule layer's defensible value is explanation and the Task 2 risk score, not accuracy.
 
 ### 3.4 Task 2, MCI to dementia within 24 months
 
@@ -120,7 +130,7 @@ Overfitting vs phase shift: same splits with regularised GBMs (configs fixed in 
 | moderate | 0.866 | 0.690 [0.639, 0.738] | 0.754 / 0.905 | 0.683 / 0.888 |
 | strong | 0.812 | 0.736 [0.684, 0.783] | 0.766 / 0.908 | 0.651 / 0.884 |
 
-The rule layer stays at about 0.89-0.92 balanced accuracy in every later phase, while the ML model drops; regularisation removes the perfect training fit but barely moves test accuracy, so the drop is mostly phase shift, not overfitting.
+The CDR/MMSE rule layer stays at about 0.89-0.92 balanced accuracy in every later phase, while the ML model drops (the rules use the diagnosis-defining scores, so their stability is partly circular); regularisation removes the perfect training fit but barely moves test accuracy, so the drop is mostly phase shift, not overfitting.
 
 ## 5. MRI pilot (n = 402, ADNI1 T1, class-balanced 134/134/134; NOT comparable to section 3)
 
@@ -252,8 +262,8 @@ Conversion rate by rules fired (pilot MCI):
 ## 6. Key findings (for discussion)
 
 1. Cognitive and functional tests dominate diagnosis; removing CDR+MMSE drops balanced accuracy from about 0.91 to 0.73-0.74 (2,946 participants).
-2. Simple clinical rules are strong and stable: they hold about 0.89-0.92 balanced accuracy in every later ADNI phase, while ML trained on earlier phases degrades (phase shift).
-3. The consistency check is useful: when ML and rules disagree (about a quarter of cases), the rule is right in most flagged cases, so flags target review.
+2. CDR/MMSE rules look strong and stable (about 0.89-0.92 balanced accuracy in every later ADNI phase, while ML trained on earlier phases degrades), but they use the scores that define the ADNI diagnosis, so this is largely circular.
+3. A fair rule layer without CDR/MMSE (NIA-AA logic, section 3.3) is about 5 points worse than ML, and when they disagree ML is right about twice as often. The earlier 'rule right when flagged' result was due to circularity; the rule layer's value is explanation and the Task 2 risk score, not accuracy.
 4. For conversion, GBM beats rules alone by a moderate AUC margin; the hybrid adds no AUC, its value is the human-readable rationale. Conversion rate rises monotonically with rules fired.
 5. Top model features for conversion (FAQ, ADAS-13, memory composite, hippocampus) overlap with the rule features.
 6. MRI pilot: a generic pretrained brain-age CNN (SFCN) carries little disease signal on ADNI1; interpretable FreeSurfer regional measures are better. MRI adds signal only when no cognitive tests are used; with them, MRI adds nothing measurable at n = 402 / 134.
@@ -278,5 +288,6 @@ Conversion rate by rules fired (pilot MCI):
 - `pilot_fig2_task2_arms.png`
 - `pilot_fig3_task2_roc.png`
 - `pilot_fig4_rule_score.png`
+- `proto_fig_rule_score.png`
 
-pilot_fig1: Task 1 arms with 95% CI; pilot_fig2: Task 2 arms (AUC + CI); pilot_fig3: Task 2 ROC; pilot_fig4: conversion rate by rules fired; calibration.png: prototype calibration; mri_pilot_task2_calibration.png: pilot Task 2 calibration.
+pilot_fig1: Task 1 arms with 95% CI; pilot_fig2: Task 2 arms (AUC + CI); pilot_fig3: Task 2 ROC; pilot_fig4: conversion rate by rules fired; proto_fig_rule_score: conversion rate by rules fired (prototype MCI); calibration.png: prototype calibration; mri_pilot_task2_calibration.png: pilot Task 2 calibration.

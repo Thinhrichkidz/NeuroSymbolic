@@ -46,7 +46,7 @@ w = s.append
 
 w(f"# Results report: explainable neuro-symbolic models for dementia prediction (ADNI)\n\n"
   f"Generated {date.today().isoformat()} by `scripts/make_report.py` from `outputs/metrics/*.json`. "
-  "All numbers come from code that was run; rerun `outputs/logs/rerun_all.sh` then this script to refresh. "
+  "All numbers come from code that was run; run `bash scripts/rerun_all.sh` to refresh. "
   "Aggregate results only: ADNI data use agreement forbids sharing participant-level data.\n")
 
 w("## 1. Framework and what each part shows\n\n"
@@ -88,7 +88,19 @@ w("### 3.2 Rule layer (symbolic)\n\nR1 CDR = 0 -> CN; R2 CDR >= 1 -> Dementia; R
   f"{t1['rule_layer']['dementia_with_CDR_0.5']} dementia participants have CDR 0.5.\n\n"
   f"### 3.3 Neuro-symbolic consistency check\n\nML (without CDR/MMSE) disagrees with the rules for {c['disagreements']} participants "
   f"({f(100*c['disagreement_rate'],1)}%). Among flagged cases the rule is right {f(100*c['rule_correct_when_flagged'],1)}% and ML "
-  f"{f(100*c['ml_correct_when_flagged'],1)}%. A flag therefore marks cases worth clinical review.\n")
+  f"{f(100*c['ml_correct_when_flagged'],1)}%. This is circular: R1-R4 use CDR/MMSE, which define the ADNI diagnosis, "
+  "while the ML model is denied them. The fair comparison follows.\n\n"
+  "**Non-circular rule layer (no CDR/MMSE/CDR-SB).** NIA-AA logic: cognitive impairment = domain composite z <= cut-off vs "
+  "CN norms of the training fold; functional impairment = FAQ >= 9. No impairment -> CN; impairment -> MCI; impairment + "
+  "FAQ >= 9 -> Dementia; otherwise defer to ML. Variants fixed in advance; same participant folds as ML.\n")
+nc = {k: v for k, v in t1["rule_layer_no_CDR_MMSE"].items() if k != "note"}
+w(table(["variant", "applicable", "bacc with ML fallback [95% CI]", "rule minus ML [95% CI]", "flags", "rule / ML right when flagged"],
+        [[k, v["rule_applicable"], pci([v["with_ML_fallback"]["balanced_acc"], *v["with_ML_fallback"]["ci"]["ci95"]]),
+          ci(v["with_ML_fallback"]["diff_vs_ML"]), v["consistency"]["disagreements"],
+          f"{f(100*v['consistency']['rule_correct_when_flagged'],1)}% / {f(100*v['consistency']['ml_correct_when_flagged'],1)}%"]
+         for k, v in nc.items()]) +
+  "\n\nWith a fair rule layer, rules are about 5 points worse than ML and, when they disagree, ML is right about twice as often. "
+  "The rule layer's defensible value is explanation and the Task 2 risk score, not accuracy.\n")
 
 w("### 3.4 Task 2, MCI to dementia within 24 months\n\n" + table(
     ["model", "AUC [95% CI]", "5x reseeded CV AUC"],
@@ -121,7 +133,8 @@ w("Overfitting vs phase shift: same splits with regularised GBMs (configs fixed 
     ["GBM config", "train bacc", "ADNI4 test bacc", "CV pooled bacc / AUC", "CV within ADNI4 bacc / AUC"],
     [[k, f(v["train_ADNI1_GO_2_3"]["train_balanced_acc"]), pci(v["train_ADNI1_GO_2_3"]["ADNI4"]["ml_balanced_acc"]),
       " / ".join(map(f, v["cv_pooled_all_phases"])), " / ".join(map(f, v["cv_within_ADNI4"]))] for k, v in CR.items() if k != "note"]) +
-  "\n\nThe rule layer stays at about 0.89-0.92 balanced accuracy in every later phase, while the ML model drops; "
+  "\n\nThe CDR/MMSE rule layer stays at about 0.89-0.92 balanced accuracy in every later phase, while the ML model drops "
+  "(the rules use the diagnosis-defining scores, so their stability is partly circular); "
   "regularisation removes the perfect training fit but barely moves test accuracy, so the drop is mostly phase shift, not overfitting.\n")
 
 T1, PD, T2 = P["task1"], P["task1_paired_differences"], P["task2"]
@@ -168,8 +181,10 @@ for k, t in [(1, "CN vs Dementia only"), (2, "A-priori AD-signature regions (9 f
 
 w("## 6. Key findings (for discussion)\n\n"
   "1. Cognitive and functional tests dominate diagnosis; removing CDR+MMSE drops balanced accuracy from about 0.91 to 0.73-0.74 (2,946 participants).\n"
-  "2. Simple clinical rules are strong and stable: they hold about 0.89-0.92 balanced accuracy in every later ADNI phase, while ML trained on earlier phases degrades (phase shift).\n"
-  "3. The consistency check is useful: when ML and rules disagree (about a quarter of cases), the rule is right in most flagged cases, so flags target review.\n"
+  "2. CDR/MMSE rules look strong and stable (about 0.89-0.92 balanced accuracy in every later ADNI phase, while ML trained on earlier phases degrades), "
+  "but they use the scores that define the ADNI diagnosis, so this is largely circular.\n"
+  "3. A fair rule layer without CDR/MMSE (NIA-AA logic, section 3.3) is about 5 points worse than ML, and when they disagree ML is right about twice as often. "
+  "The earlier 'rule right when flagged' result was due to circularity; the rule layer's value is explanation and the Task 2 risk score, not accuracy.\n"
   "4. For conversion, GBM beats rules alone by a moderate AUC margin; the hybrid adds no AUC, its value is the human-readable rationale. Conversion rate rises monotonically with rules fired.\n"
   "5. Top model features for conversion (FAQ, ADAS-13, memory composite, hippocampus) overlap with the rule features.\n"
   "6. MRI pilot: a generic pretrained brain-age CNN (SFCN) carries little disease signal on ADNI1; interpretable FreeSurfer regional measures are better. "
@@ -184,7 +199,7 @@ w("## 7. Limitations (state in any write-up)\n\n"
   "- Permutation importance computed on training data; SHAP and per-patient rule traces not yet done.\n\n")
 w("## 8. Figures (in `outputs/figures/`)\n\n" + "\n".join(f"- `{p.name}`" for p in sorted((ROOT / "outputs/figures").glob("*.png"))) +
   "\n\npilot_fig1: Task 1 arms with 95% CI; pilot_fig2: Task 2 arms (AUC + CI); pilot_fig3: Task 2 ROC; pilot_fig4: conversion rate by rules fired; "
-  "calibration.png: prototype calibration; mri_pilot_task2_calibration.png: pilot Task 2 calibration.\n")
+  "proto_fig_rule_score: conversion rate by rules fired (prototype MCI); calibration.png: prototype calibration; mri_pilot_task2_calibration.png: pilot Task 2 calibration.\n")
 
 OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text("\n".join(s), encoding="utf-8")

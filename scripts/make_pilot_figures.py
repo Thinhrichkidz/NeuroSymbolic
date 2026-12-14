@@ -101,19 +101,26 @@ ax.legend(loc="lower right", frameon=False, fontsize=8)
 ax.set_title("Task 2 ROC, out-of-fold (n = 134)", loc="left", color=INK)
 fig.tight_layout(); fig.savefig(FIG / "pilot_fig3_task2_roc.png", dpi=300); plt.close(fig)
 
-# Fig 4: conversion rate by number of rules fired
-cr = R["task2"]["conversion_rate_by_rule_score"]
-k = sorted(cr, key=int); rate = [cr[i]["rate"] * 100 for i in k]; n = [cr[i]["n"] for i in k]
-fig, ax = plt.subplots(figsize=(4.6, 3.4))
-ax.bar(k, rate, width=0.6, color=BLUE)
-for xi, r in zip(k, rate):
-    ax.text(xi, r + 2, f"{r:.0f}%", ha="center", va="bottom", color=INK, fontsize=8,
-            bbox=dict(boxstyle="square,pad=0.15", fc="white", ec="none"))  # stays readable over the 37% line
-ax.set_xticks(range(len(k)), [f"{i}\nn={ni}" for i, ni in zip(k, n)])
-ax.axhline(R["task2"]["converters"] / R["task2"]["n"] * 100, color=INK2, lw=1, ls="--")
-ax.text(-0.45, R["task2"]["converters"] / R["task2"]["n"] * 100 + 2, "overall 37%", color=INK2, fontsize=8)
-ax.set(xlabel="Number of risk rules fired (of 5)", ylabel="Converted within 24 months (%)", ylim=(0, 125))
-ax.set_yticks([0, 25, 50, 75, 100]); ax.grid(axis="y", color=GRID, lw=0.8); ax.set_axisbelow(True)
-ax.set_title("Rule score vs observed conversion (134 MCI)", loc="left", color=INK)
-fig.tight_layout(); fig.savefig(FIG / "pilot_fig4_rule_score.png", dpi=300); plt.close(fig)
-print("wrote", *sorted(f.name for f in FIG.glob("pilot_fig*.png")))
+# Fig 4: conversion rate by number of rules fired (pilot, and the 940-MCI prototype from results.json)
+def rule_score_fig(t2, title, out):
+    cr = t2["conversion_rate_by_rule_score"]
+    k = sorted(cr, key=int); rate = [cr[i]["rate"] * 100 for i in k]; n = [cr[i]["n"] for i in k]
+    base = t2["converters"] / t2["n"] * 100
+    fig, ax = plt.subplots(figsize=(4.6, 3.4))
+    ax.bar(k, rate, width=0.6, color=BLUE)
+    for xi, r in zip(k, rate):
+        ax.text(xi, r + 2, f"{r:.0f}%", ha="center", va="bottom", color=INK, fontsize=8,
+                bbox=dict(boxstyle="square,pad=0.15", fc="white", ec="none"))  # stays readable over the overall line
+    ax.set_xticks(range(len(k)), [f"{i}\nn={ni}" for i, ni in zip(k, n)])
+    ax.axhline(base, color=INK2, lw=1, ls="--")
+    ax.text(-0.45, base + 2, f"overall {base:.0f}%", color=INK2, fontsize=8)
+    ax.set(xlabel="Number of risk rules fired (of 5)", ylabel="Converted within 24 months (%)", ylim=(0, 125))
+    ax.set_yticks([0, 25, 50, 75, 100]); ax.grid(axis="y", color=GRID, lw=0.8); ax.set_axisbelow(True)
+    ax.set_title(title, loc="left", color=INK)
+    fig.tight_layout(); fig.savefig(FIG / out, dpi=300); plt.close(fig)
+
+
+rule_score_fig(R["task2"], "Rule score vs observed conversion (134 MCI)", "pilot_fig4_rule_score.png")
+P = json.loads((d["metrics"] / "results.json").read_text())["task2"]
+rule_score_fig(P, f"Rule score vs observed conversion ({P['n']} MCI)", "proto_fig_rule_score.png")
+print("wrote", *sorted(f.name for f in FIG.glob("*fig*.png")))
