@@ -1,0 +1,287 @@
+{
+  "n": 940,
+  "seeds": 5,
+  "auc_mean": {
+    "lr_tuned": 0.8640099992647599,
+    "gbm_default": 0.8570385867349326,
+    "gbm_tuned": 0.8698812253109731
+  },
+  "auc_per_seed": {
+    "lr_tuned": [
+      0.8654510697742814,
+      0.8619954415116536,
+      0.8616746094872703,
+      0.8668747618824819,
+      0.8640541136681127
+    ],
+    "gbm_default": [
+      0.858479657244454,
+      0.8594154173155718,
+      0.8536404408766736,
+      0.8586601252581695,
+      0.8549972929797942
+    ],
+    "gbm_tuned": [
+      0.8708684521860023,
+      0.8682717179886505,
+      0.8688398580318293,
+      0.8740099324247548,
+      0.8674161659236286
+    ]
+  },
+  "paired_per_seed": {
+    "lr_tuned-gbm_default": [
+      0.00697141252982747,
+      0.0025800241960818315,
+      0.008034168610596693,
+      0.008214636624312432,
+      0.009056820688318479
+    ],
+    "gbm_tuned-gbm_default": [
+      0.01238879494154832,
+      0.008856300673078743,
+      0.015199417155155714,
+      0.015349807166585294,
+      0.01241887294383437
+    ],
+    "lr_tuned-gbm_tuned": [
+      -0.00541738241172085,
+      -0.0062762764769969115,
+      -0.007165248544559022,
+      -0.007135170542272862,
+      -0.0033620522555158905
+    ]
+  },
+  "chosen_params": {
+    "lr_tuned": [
+      {
+        "logisticregression__C": 0.01
+      },
+      {
+        "logisticregression__C": 0.01
+      },
+      {
+        "logisticregression__C": 0.01
+      },
+      {
+        "logisticregression__C": 0.01
+      },
+      {
+        "logisticregression__C": 0.01
+      },
+      {
+        "logisticregression__C": 0.01
+      },
+      {
+        "logisticregression__C": 0.01
+      },
+      {
+        "logisticregression__C": 0.01
+      },
+      {
+        "logisticregression__C": 0.03
+      },
+      {
+        "logisticregression__C": 0.01
+      },
+      {
+        "logisticregression__C": 0.01
+      },
+      {
+        "logisticregression__C": 0.01
+      },
+      {
+        "logisticregression__C": 0.01
+      },
+      {
+        "logisticregression__C": 0.01
+      },
+      {
+        "logisticregression__C": 0.01
+      },
+      {
+        "logisticregression__C": 0.01
+      },
+      {
+        "logisticregression__C": 0.01
+      },
+      {
+        "logisticregression__C": 0.01
+      },
+      {
+        "logisticregression__C": 0.01
+      },
+      {
+        "logisticregression__C": 0.01
+      },
+      {
+        "logisticregression__C": 0.01
+      },
+      {
+        "logisticregression__C": 0.01
+      },
+      {
+        "logisticregression__C": 0.01
+      },
+      {
+        "logisticregression__C": 0.01
+      },
+      {
+        "logisticregression__C": 0.01
+      }
+    ],
+    "gbm_default": [],
+    "gbm_tuned": [
+      {
+        "learning_rate": 0.03,
+        "max_depth": null,
+        "max_iter": 100.0,
+        "min_samples_leaf": 40.0
+      },
+      {
+        "learning_rate": 0.03,
+        "max_depth": 3.0,
+        "max_iter": 100.0,
+        "min_samples_leaf": 40.0
+      },
+      {
+        "learning_rate": 0.03,
+        "max_depth": 2.0,
+        "max_iter": 100.0,
+        "min_samples_leaf": 40.0
+      },
+      {
+        "learning_rate": 0.03,
+        "max_depth": 2.0,
+        "max_iter": 100.0,
+        "min_samples_leaf": 10.0
+      },
+      {
+        "learning_rate": 0.03,
+        "max_depth": 3.0,
+        "max_iter": 100.0,
+        "min_samples_leaf": 10.0
+      },
+      {
+        "learning_rate": 0.03,
+        "max_depth": 3.0,
+        "max_iter": 100.0,
+        "min_samples_leaf": 5.0
+      },
+      {
+        "learning_rate": 0.03,
+        "max_depth": 2.0,
+        "max_iter": 200.0,
+        "min_samples_leaf": 20.0
+      },
+      {
+        "learning_rate": 0.03,
+        "max_depth": 3.0,
+        "max_iter": 200.0,
+        "min_samples_leaf": 40.0
+      },
+      {
+        "learning_rate": 0.03,
+        "max_depth": 2.0,
+        "max_iter": 100.0,
+        "min_samples_leaf": 5.0
+      },
+      {
+        "learning_rate": 0.03,
+        "max_depth": 3.0,
+        "max_iter": 100.0,
+        "min_samples_leaf": 40.0
+      },
+      {
+        "learning_rate": 0.03,
+        "max_depth": 3.0,
+        "max_iter": 100.0,
+        "min_samples_leaf": 10.0
+      },
+      {
+        "learning_rate": 0.03,
+        "max_depth": 2.0,
+        "max_iter": 200.0,
+        "min_samples_leaf": 10.0
+      },
+      {
+        "learning_rate": 0.03,
+        "max_depth": 2.0,
+        "max_iter": 200.0,
+        "min_samples_leaf": 10.0
+      },
+      {
+        "learning_rate": 0.03,
+        "max_depth": 3.0,
+        "max_iter": 100.0,
+        "min_samples_leaf": 40.0
+      },
+      {
+        "learning_rate": 0.03,
+        "max_depth": 2.0,
+        "max_iter": 200.0,
+        "min_samples_leaf": 5.0
+      },
+      {
+        "learning_rate": 0.03,
+        "max_depth": 2.0,
+        "max_iter": 200.0,
+        "min_samples_leaf": 5.0
+      },
+      {
+        "learning_rate": 0.03,
+        "max_depth": 3.0,
+        "max_iter": 100.0,
+        "min_samples_leaf": 10.0
+      },
+      {
+        "learning_rate": 0.03,
+        "max_depth": 3.0,
+        "max_iter": 100.0,
+        "min_samples_leaf": 40.0
+      },
+      {
+        "learning_rate": 0.03,
+        "max_depth": 2.0,
+        "max_iter": 200.0,
+        "min_samples_leaf": 5.0
+      },
+      {
+        "learning_rate": 0.03,
+        "max_depth": null,
+        "max_iter": 100.0,
+        "min_samples_leaf": 40.0
+      },
+      {
+        "learning_rate": 0.03,
+        "max_depth": 2.0,
+        "max_iter": 200.0,
+        "min_samples_leaf": 20.0
+      },
+      {
+        "learning_rate": 0.03,
+        "max_depth": 3.0,
+        "max_iter": 100.0,
+        "min_samples_leaf": 40.0
+      },
+      {
+        "learning_rate": 0.03,
+        "max_depth": 3.0,
+        "max_iter": 100.0,
+        "min_samples_leaf": 10.0
+      },
+      {
+        "learning_rate": 0.03,
+        "max_depth": null,
+        "max_iter": 100.0,
+        "min_samples_leaf": 40.0
+      },
+      {
+        "learning_rate": 0.03,
+        "max_depth": 2.0,
+        "max_iter": 200.0,
+        "min_samples_leaf": 20.0
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 # Results report: explainable neuro-symbolic models for dementia prediction (ADNI)
 
-Generated 2026-12-14 by `scripts/make_report.py` from `outputs/metrics/*.json`. All numbers come from code that was run; run `bash scripts/rerun_all.sh` to refresh. Aggregate results only: ADNI data use agreement forbids sharing participant-level data.
+Generated 2026-12-23 by `scripts/make_report.py` from `outputs/metrics/*.json`. All numbers come from code that was run; run `bash scripts/rerun_all.sh` to refresh. Aggregate results only: ADNI data use agreement forbids sharing participant-level data.
 
 ## 1. Framework and what each part shows
 
@@ -63,10 +63,10 @@ With a fair rule layer, rules are about 5 points worse than ML and, when they di
 | model | AUC [95% CI] | 5x reseeded CV AUC |
 |---|---|---|
 | Rules only (rule score) | 0.798 [0.764, 0.829] | 0.800 |
-| GBM | 0.860 [0.833, 0.884] | 0.856 |
-| Hybrid (GBM + rule flags) | 0.861 [0.834, 0.886] | 0.856 |
+| GBM | 0.875 [0.849, 0.897] | 0.870 |
+| Hybrid (GBM + rule flags) | 0.876 [0.851, 0.900] | 0.870 |
 
-Point AUC: rules 0.797, GBM 0.861, hybrid 0.861. Brier: Task 2 GBM 0.129; Task 1 dementia-vs-rest 0.065.
+Point AUC: rules 0.797, GBM 0.875, hybrid 0.875. Brier: Task 2 GBM 0.110; Task 1 dementia-vs-rest 0.065.
 
 Conversion rate by number of risk rules fired (monotone dose-response; supports the rules as an explanation):
 
@@ -85,21 +85,21 @@ Permutation importance, AUC drop on training data (rule features in bold):
 
 | feature | AUC drop |
 |---|---|
-| **FAQ** | 0.0462 |
-| ADAS13 | 0.0214 |
-| **MEM** | 0.0089 |
-| **HIPPO_ICV** | 0.0062 |
-| VENT_ICV | 0.0017 |
-| EXF | 0.0016 |
-| **APOE4** | 0.0004 |
-| AGE | 0.0003 |
-| EDUC | 0.0001 |
-| CDRSB | 0.0001 |
-| VSP | 0.0001 |
-| MALE | 0.0000 |
-| **MMSE** | 0.0000 |
+| **FAQ** | 0.1111 |
+| ADAS13 | 0.0504 |
+| **MEM** | 0.0171 |
+| EXF | 0.0109 |
+| **APOE4** | 0.0097 |
+| **HIPPO_ICV** | 0.0089 |
+| AGE | 0.0041 |
+| VENT_ICV | 0.0031 |
+| CDRSB | 0.0028 |
+| EDUC | 0.0027 |
+| VSP | 0.0025 |
+| **MMSE** | 0.0024 |
+| LAN | 0.0008 |
+| MALE | 0.0001 |
 | CDR | 0.0000 |
-| LAN | 0.0000 |
 
 ## 4. Generalisation across ADNI phases (train early, test later; Task 1 without CDR/MMSE)
 
@@ -265,7 +265,7 @@ Conversion rate by rules fired (pilot MCI):
 2. CDR/MMSE rules look strong and stable (about 0.89-0.92 balanced accuracy in every later ADNI phase, while ML trained on earlier phases degrades), but they use the scores that define the ADNI diagnosis, so this is largely circular.
 3. A fair rule layer without CDR/MMSE (NIA-AA logic, section 3.3) is about 5 points worse than ML, and when they disagree ML is right about twice as often. The earlier 'rule right when flagged' result was due to circularity; the rule layer's value is explanation and the Task 2 risk score, not accuracy.
 4. For conversion, GBM beats rules alone by a moderate AUC margin; the hybrid adds no AUC, its value is the human-readable rationale. Conversion rate rises monotonically with rules fired.
-5. Top model features for conversion (FAQ, ADAS-13, memory composite, hippocampus) overlap with the rule features.
+5. The top five model features for conversion are FAQ, ADAS-13, memory composite, executive function and APOE4; three of them (FAQ, memory, APOE4) are also rule features.
 6. MRI pilot: a generic pretrained brain-age CNN (SFCN) carries little disease signal on ADNI1; interpretable FreeSurfer regional measures are better. MRI adds signal only when no cognitive tests are used; with them, MRI adds nothing measurable at n = 402 / 134.
 
 

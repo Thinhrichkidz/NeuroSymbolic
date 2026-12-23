@@ -9,57 +9,48 @@ import sys
 from pathlib import Path
 
 import numpy as np
-import pandas as pd
-from sklearn.ensemble import HistGradientBoostingClassifier as GBM
 from sklearn.metrics import balanced_accuracy_score, roc_auc_score
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from neurosymbolic.models import ALL, NO_CDR_MMSE, SEED  # noqa: E402
+from neurosymbolic.evaluate import bacc, boot, macro_auc, one_hot, rule_vs_ml  # noqa: E402
+from neurosymbolic.load import load_baseline  # noqa: E402
+from neurosymbolic.models import ALL, GBM, NO_CDR_MMSE, SEED  # noqa: E402
 from neurosymbolic.rules import rule_dx, rule_flags  # noqa: E402
 
 OUT = ROOT / "outputs" / "metrics" / "cross_phase_results.json"
-N_BOOT = 1000
 rng = np.random.default_rng(SEED)
 
 
-def boot_ci(y, p, metric):
-    """Percentile bootstrap over test participants (reflects test sampling only, not training variance)."""
-    v = []
-    while len(v) < N_BOOT:
-        i = rng.integers(0, len(y), len(y))
-        if len(np.unique(y[i])) == len(np.unique(y)):
-            v.append(metric(y[i], p[i]))
-    return [float(np.percentile(v, 2.5)), float(np.percentile(v, 97.5))]
+def with_ci(y, p, metric):
+    """[point, ci95 low, ci95 high]; bootstrap over test participants (test sampling only, not training variance)."""
+    return [float(metric(y, p)), *boot(rng, y, p, metric)["ci95"]]
 
 
 def t1_metrics(te, p, y):
     """Task 1 on one test group. Classes missing from the group (e.g. ADNI GO has no dementia) -> skip bacc/AUC."""
     r = {"n": int(len(te)), "dx_counts": te.DX.value_counts().to_dict()}
-    rr = te.apply(rule_dx, axis=1, result_type="expand")
-    has = rr[0].notna().values
-    rule = np.where(has, rr[0].fillna(-1), p.argmax(1)).astype(int)  # no rule applicable -> ML (as in pipeline)
-    flag = has & (rr[0].values != p.argmax(1))
-    r["ml_agreement_with_rule_rate"] = float(1 - flag.sum() / has.sum())
-    r["flagged"] = int(flag.sum())
-    if flag.sum():
-        r["rule_correct_when_flagged"] = float((rr[0].values[flag] == y[flag]).mean())
-        r["ml_correct_when_flagged"] = float((p.argmax(1)[flag] == y[flag]).mean())
+    ml = p.argmax(1)
+    rule, flag, stats = rule_vs_ml(rule_dx(te)[0], ml, y)
+    r["ml_agreement_with_rule_rate"] = 1 - stats["disagreement_rate"]
+    r["flagged"] = stats["disagreements"]
+    if flag.any():
+        r.update({k: stats[k] for k in ("rule_correct_when_flagged", "ml_correct_when_flagged")})
     if len(np.unique(y)) == 3:
-        r["ml_balanced_acc"] = [float(balanced_accuracy_score(y, p.argmax(1))), *boot_ci(y, p, lambda a, b: balanced_accuracy_score(a, b.argmax(1)))]
-        r["ml_macro_auc"] = [float(roc_auc_score(y, p, multi_class="ovr")), *boot_ci(y, p, lambda a, b: roc_auc_score(a, b, multi_class="ovr"))]
-        oh = np.eye(3)[rule]
-        r["rule_balanced_acc"] = [float(balanced_accuracy_score(y, rule)), *boot_ci(y, oh, lambda a, b: balanced_accuracy_score(a, b.argmax(1)))]
+        r["ml_balanced_acc"] = with_ci(y, p, bacc)
+        r["ml_macro_auc"] = with_ci(y, p, macro_auc)
+        r["rule_balanced_acc"] = with_ci(y, one_hot(rule), bacc)
     else:
         r["note"] = "class missing in test group: balanced acc/AUC undefined; overall accuracy only"
-        r["ml_accuracy"] = float((p.argmax(1) == y).mean())
+        r["ml_accuracy"] = float((ml == y).mean())
         r["rule_accuracy"] = float((rule == y).mean())
     return r
 
 
-def task1(df, train_phases, test_groups):
+def task1(df, train_phases, test_groups, **params):
+    """GBM(**params) trained on train_phases, tested on each group."""
     tr = df[df.PHASE.isin(train_phases)]
-    m = GBM(random_state=SEED).fit(tr[NO_CDR_MMSE], tr.DIAGNOSIS.values - 1)  # CDR/MMSE/CDRSB excluded, as in the prototype
+    m = GBM(random_state=SEED, **params).fit(tr[NO_CDR_MMSE], tr.DIAGNOSIS.values - 1)  # CDR/MMSE/CDRSB excluded, as in the prototype
     out = {"train_phases": train_phases, "n_train": int(len(tr)),
            "train_balanced_acc": float(balanced_accuracy_score(tr.DIAGNOSIS.values - 1, m.predict(tr[NO_CDR_MMSE])))}  # overfit check
     for name, phases in test_groups.items():
@@ -83,13 +74,13 @@ def task2(df, train_phases, test_groups):
         score = rule_flags(te, tr).sum(axis=1).values  # tertile cut-offs from the TRAINING phases only
         p = m.predict_proba(te[ALL])[:, 1]
         out[name] = {"n": int(len(te)), "converters": int(y.sum()),
-                     "auc_rules_only": [float(roc_auc_score(y, score)), *boot_ci(y, score, roc_auc_score)],
-                     "auc_gbm": [float(roc_auc_score(y, p)), *boot_ci(y, p, roc_auc_score)]}
+                     "auc_rules_only": with_ci(y, score, roc_auc_score),
+                     "auc_gbm": with_ci(y, p, roc_auc_score)}
     return out
 
 
 if __name__ == "__main__":
-    df = pd.read_csv(ROOT / "data" / "processed" / "adni_baseline_merged.csv")
+    df = load_baseline()
     assert df.RID.is_unique and set(df.PHASE) == {"ADNI1", "ADNIGO", "ADNI2", "ADNI3", "ADNI4"}
     single = {"ADNIGO": ["ADNIGO"], "ADNI2": ["ADNI2"], "ADNI3": ["ADNI3"], "ADNI4": ["ADNI4"]}
     res = {"note": "values are [point, ci95_low, ci95_high]; phase = baseline phase; one row per participant",

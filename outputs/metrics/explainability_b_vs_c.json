@@ -1,0 +1,102 @@
+{
+  "940_MCI": {
+    "rule_loo_auc_drop": [
+      0.0163,
+      0.0184,
+      0.0219,
+      0.0277,
+      0.0223
+    ],
+    "neural_perm_auc_drop": [
+      0.0053,
+      0.0116,
+      0.0332,
+      0.0211,
+      0.0009
+    ],
+    "spearman_rule_vs_neural_importance": 0.26,
+    "top2_overlap": 1.2,
+    "local_jaccard_observed": 0.8437,
+    "local_jaccard_random_expected": 0.3228,
+    "fired_rule_contradicted_by_neural": 0.0,
+    "c_mean_abs_adjustment_logit": 0.153,
+    "c_adjustment_share_of_logit_variance": 0.0122,
+    "c_vs_neural_spearman": 0.9941,
+    "c_top20pct_set_changed": 0.0681,
+    "hippo_cut": [
+      4.266508677913558,
+      4.3239762452928
+    ],
+    "mem_cut": [
+      -0.3233333333333334,
+      -0.2940000000000002
+    ],
+    "missing": {
+      "n": 59.0,
+      "converters": 17.0,
+      "rate_missing": 0.288135593220339,
+      "rate_complete": 0.21112372304199772,
+      "mean_b_score_missing": 1.2881355932203389,
+      "mean_b_score_complete": 1.562315550510783,
+      "auc_b_complete_only": 0.8144596580799875,
+      "auc_b_all": 0.7994024503545862
+    },
+    "feature_order": [
+      "APOE4",
+      "HIPPO_ICV",
+      "FAQ",
+      "MEM",
+      "MMSE"
+    ]
+  },
+  "134_pilot_MCI": {
+    "rule_loo_auc_drop": [
+      -0.0029,
+      0.0015,
+      0.038,
+      0.0361,
+      -0.0004
+    ],
+    "neural_perm_auc_drop": [
+      -0.0023,
+      0.0188,
+      0.054,
+      0.0087,
+      -0.0036
+    ],
+    "spearman_rule_vs_neural_importance": 0.68,
+    "top2_overlap": 1.0,
+    "local_jaccard_observed": 0.6211,
+    "local_jaccard_random_expected": 0.3406,
+    "fired_rule_contradicted_by_neural": 0.1506,
+    "c_mean_abs_adjustment_logit": 0.29,
+    "c_adjustment_share_of_logit_variance": 0.0529,
+    "c_vs_neural_spearman": 0.9739,
+    "c_top20pct_set_changed": 0.1462,
+    "hippo_cut": [
+      3.971461153125477,
+      4.122380835837032
+    ],
+    "mem_cut": [
+      -0.44100000000000006,
+      -0.35100000000000003
+    ],
+    "missing": {
+      "n": 8.0,
+      "converters": 4.0,
+      "rate_missing": 0.5,
+      "rate_complete": 0.36507936507936506,
+      "mean_b_score_missing": 1.4,
+      "mean_b_score_complete": 1.758730158730159,
+      "auc_b_complete_only": 0.7564673913043478,
+      "auc_b_all": 0.7237857142857143
+    },
+    "feature_order": [
+      "APOE4",
+      "HIPPO_ICV",
+      "FAQ",
+      "MEM",
+      "MMSE"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+
+== CHECK 2a: 3-class, AD-signature vs all regions (n=402, classes [134, 134, 134])
+  ad_signature_only (9)              GBM bacc 0.520 [0.476, 0.568]  AUC 0.704 [0.667, 0.740]
+  fs_regional_only (192)             GBM bacc 0.540 [0.496, 0.582]  AUC 0.732 [0.695, 0.768]
+  fs_volumes_only (2)                GBM bacc 0.530 [0.481, 0.578]  AUC 0.686 [0.644, 0.728]
+  demog_apoe + ad_signature          GBM bacc 0.580 [0.536, 0.623]  AUC 0.745 [0.710, 0.781]
+  tabular + ad_signature             GBM bacc 0.756 [0.715, 0.795]  AUC 0.900 [0.876, 0.922]
+  tabular_only                       GBM bacc 0.759 [0.720, 0.796]  AUC 0.912 [0.890, 0.932]
+
+== CHECK 2b: CN vs Dementia, AD-signature (n=268, classes [134, 134])
+  ad_signature_only (9)              GBM bacc 0.836 [0.790, 0.879]  AUC 0.891 [0.854, 0.927]
+  fs_regional_only (192)             GBM bacc 0.873 [0.831, 0.912]  AUC 0.931 [0.900, 0.959]

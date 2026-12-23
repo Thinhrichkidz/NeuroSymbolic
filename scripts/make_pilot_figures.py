@@ -31,6 +31,7 @@ GROUPS = {"Uses cognitive tests": BLUE, "MRI only": ORANGE, "No cognitive tests"
 def forest(ax, rows, metric, chance, xlabel):
     """Dot + 95% CI per arm, grouped by colour; arm names on the axis carry identity, values printed at the right."""
     y = np.arange(len(rows))[::-1]
+    groups = {g: c for g, c in GROUPS.items() if g in {r[1] for r in rows}}
     for yi, (label, grp, r) in zip(y, rows):
         lo, hi = r[metric]["ci95"] if metric else r["ci95"]
         pt = r["point"][metric] if metric else r["point"]
@@ -42,8 +43,8 @@ def forest(ax, rows, metric, chance, xlabel):
     ax.text(chance, -0.9, "chance", color=INK2, fontsize=8, ha="center", va="top")
     ax.set_yticks(y, [r[0] for r in rows]); ax.set_xlabel(xlabel)
     ax.grid(axis="x", color=GRID, lw=0.8); ax.set_axisbelow(True); ax.tick_params(axis="y", length=0)
-    ax.legend(handles=[plt.Line2D([], [], marker="o", ls="", ms=7, color=c, label=g) for g, c in GROUPS.items()],
-              loc="lower left", bbox_to_anchor=(0, 1), ncol=len(GROUPS), frameon=False, fontsize=8)
+    ax.legend(handles=[plt.Line2D([], [], marker="o", ls="", ms=7, color=c, label=g) for g, c in groups.items()],
+              loc="lower left", bbox_to_anchor=(0, 1), ncol=len(groups), frameon=False, fontsize=8)
     ax.set_ylim(-1.3, len(rows) - 0.5)
 
 
@@ -77,7 +78,6 @@ rows2 = [("Tabular", "Uses cognitive tests", a2["tabular_only"]),
          ("2 FS volumes", "MRI only", a2["fs_volumes_only"]),
          ("192 FS regions", "MRI only", a2["fs_regional_only"]),
          ("SFCN embedding", "MRI only", a2["mri_only_sfcn"])]
-GROUPS.pop("No cognitive tests")
 fig, ax = plt.subplots(figsize=(7.2, 4.0))
 forest(ax, rows2, None, 0.5, "AUC (95% bootstrap CI)")
 ax.set_xlim(0.45, 0.95)

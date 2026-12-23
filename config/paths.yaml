@@ -1,7 +1,6 @@
 # All data locations. Paths are relative to the project root (the folder that contains config/).
 dirs:
   raw_adni: data/raw/adni
-  interim: data/interim
   processed: data/processed
   predictions: outputs/predictions
   metrics: outputs/metrics

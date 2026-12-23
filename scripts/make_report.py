@@ -17,13 +17,12 @@ CR = json.loads((M / "cross_phase_reg_results.json").read_text())
 
 
 def f(x, d=3):
-    return "n/a" if x is None else f"{x:.{d}f}"
+    return f"{x:.{d}f}"
 
 
 def ci(m, d=3):  # {"mean"/"point", "ci95"} -> "0.759 [0.720, 0.796]"
-    v = m.get("point", m.get("mean")) if isinstance(m, dict) else m
-    lo, hi = m["ci95"] if isinstance(m, dict) else (None, None)
-    return f"{f(v, d)} [{f(lo, d)}, {f(hi, d)}]" if lo is not None else f(v, d)
+    lo, hi = m["ci95"]
+    return f"{f(m.get('point', m.get('mean')), d)} [{f(lo, d)}, {f(hi, d)}]"
 
 
 def pci(v):  # [point, lo, hi] -> text
@@ -186,7 +185,7 @@ w("## 6. Key findings (for discussion)\n\n"
   "3. A fair rule layer without CDR/MMSE (NIA-AA logic, section 3.3) is about 5 points worse than ML, and when they disagree ML is right about twice as often. "
   "The earlier 'rule right when flagged' result was due to circularity; the rule layer's value is explanation and the Task 2 risk score, not accuracy.\n"
   "4. For conversion, GBM beats rules alone by a moderate AUC margin; the hybrid adds no AUC, its value is the human-readable rationale. Conversion rate rises monotonically with rules fired.\n"
-  "5. Top model features for conversion (FAQ, ADAS-13, memory composite, hippocampus) overlap with the rule features.\n"
+  "5. The top five model features for conversion are FAQ, ADAS-13, memory composite, executive function and APOE4; three of them (FAQ, memory, APOE4) are also rule features.\n"
   "6. MRI pilot: a generic pretrained brain-age CNN (SFCN) carries little disease signal on ADNI1; interpretable FreeSurfer regional measures are better. "
   "MRI adds signal only when no cognitive tests are used; with them, MRI adds nothing measurable at n = 402 / 134.\n\n")
 w("## 7. Limitations (state in any write-up)\n\n"

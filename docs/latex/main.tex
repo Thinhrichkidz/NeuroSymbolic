@@ -54,9 +54,10 @@ The literature indicates that the use of learned patterns in conjunction with ex
 \end{abstract}
 
 \clearpage
+\setcounter{tocdepth}{2}
 \tableofcontents
-\listoffigures
-\listoftables
+
+
 \clearpage
 
 \section{Introduction}
@@ -106,7 +107,7 @@ Neuro-symbolic AI & Connects neural learning with explicit symbolic representati
 
 \subsection{Structure of the Paper}
 
-This paper is organised into ten main sections.
+This paper is organised into eleven main sections.
 \begin{itemize}
   \item Section~1 – Introduction: Explains the research background, problem, motivation and importance of the study.
   \item Section~2 – Research Aim and Questions: Presents the main aim and research questions.
@@ -117,7 +118,8 @@ This paper is organised into ten main sections.
   \item Section~7 – Proposed Framework Options: Discusses three possible ways to combine neural models with clinical knowledge.
   \item Section~8 – Proof-of-Concept Methodology: Describes how an ADNI proof-of-concept tests the recommended hybrid design.
   \item Section~9 – Proof-of-Concept Results: Reports the prediction, rule-layer and MRI pilot results.
-  \item Section~10 – Conclusion: Summarises the main findings and explains how they support the research direction.
+  \item Section~10 – Discussion: Interprets the prototype results, links them to the framework options and states what remains to be done.
+  \item Section~11 – Conclusion: Summarises the main findings and explains how they support the research direction.
 \end{itemize}
 
 \section{Aim and research questions}
@@ -133,18 +135,14 @@ The review is guided by the following research questions:
 
 \section{Methodology}
 
-This literature survey is derived from the literature search that was done at Western Sydney University (WSU) Library and other websites, resulting in 79 study records. Records were created and compared in a paper comparison workbook to facilitate systematic comparison and analysis. The studies span various domains in the field of dementia and Alzheimer's disease (AD): machine learning, deep learning, multimodal data analysis, explainable artificial intelligence (XAI), neuro-symbolic AI, knowledge graphs and clinical decision support.
+This survey comes from literature searches in the Western Sydney University (WSU) Library and other sources. Each paper was recorded as a study record in a comparison workbook and compared on its aims, datasets, data types, models, prediction tasks, explanation methods, findings, strengths, limitations and relevance to the research questions. The review separates explainable AI (XAI) from neuro-symbolic AI. Methods such as SHAP, LIME and Grad-CAM explain a prediction but do not make a system neuro-symbolic; in this survey, neuro-symbolic means neural learning combined with explicit rules, structured clinical knowledge, knowledge graphs or symbolic reasoning.
 
-The studies were compared in terms of research aims, datasets, data types, modelling techniques, prediction tasks, explainability methods, main findings, strengths, limitations and relevance to the research questions. This research also addresses the representation and incorporation of clinical knowledge in neural models, the neuro-symbolic methods that have been studied, as well as evaluation of the resulting explanations.
+\subsection{Search Strategy, Criteria and Selection}
 
-The review will also categorize AI into explainable AI and neuro-symbolic AI. To explain model predictions, methods like SHAP, LIME, and Grad-CAM can be utilized, but these methods are not sufficient to make a system neuro-symbolic. Neuro-symbolic is a method that uses neural learning in combination with explicit rules, structured clinical knowledge, knowledge graphs or symbolic reasoning in this survey.
-
-\subsection{Search Strategy}
-
-The first literature searches were carried out using WSU Library search links. The searches covered dementia, AD, MCI, machine learning, deep learning, explainable AI, multimodal learning, knowledge graphs, symbolic reasoning and healthcare. The numbers in \Cref{tab:2} are the search result totals recorded in the project notes. They are not the number of unique papers reviewed or included in the final survey.
+Searches used WSU Library search links and covered dementia, Alzheimer's disease (AD), MCI, machine learning, deep learning, explainable AI, multimodal learning, knowledge graphs, symbolic reasoning and healthcare (\Cref{tab:2}). The numbers are the results displayed for each search, as recorded in the project notes. They are not unique papers, because the same paper can appear in several searches. Papers were kept when they matched the inclusion criteria in \Cref{tab:3}; reviews and papers outside dementia were used only as background or as method examples.
 
 \begin{table}[htbp]
-\centering\small
+\centering\footnotesize
 \caption{Literature searches and number of results in WSU Library.}
 \begin{tabularx}{\linewidth}{lLL}
 \toprule
@@ -163,14 +161,8 @@ Search 7 & Knowledge graph AND symbolic AI AND healthcare & 86 \\
 \label{tab:2}
 \end{table}
 
-The numbers in \Cref{tab:2} are the results displayed for each search. They are not the number of unique papers selected for the literature survey. The same paper may appear in more than one search.
-
-\subsection{Inclusion and Exclusion Criteria}
-
-The selected papers were considered based on their relevance to the research topic. \Cref{tab:3} explains the working approach used to decide which papers were relevant.
-
 \begin{table}[htbp]
-\centering\small
+\centering\footnotesize
 \caption{Inclusion and exclusion criteria.}
 \begin{tabularx}{\linewidth}{LL}
 \toprule
@@ -187,32 +179,7 @@ Provided useful information about datasets, prediction methods or evaluation. & 
 \label{tab:3}
 \end{table}
 
-The main purpose of these criteria was to select studies that could help answer the research questions and guide the proposed framework.
-
-\subsection{Paper Selection and Duplicate Removal}
-
-After collecting papers from different searches, the studies were organised into a comparison workbook.
-
-Each study was given a unique ID from P01 to P79. These IDs help identify and compare the papers throughout the literature survey. The workbook also includes papers added from a teammate’s research list. During this process, some papers were found to be already included in the main collection. Three overlapping records were matched as shown in \Cref{tab:4}.
-
-\begin{table}[htbp]
-\centering\small
-\caption{Overlapping records matched to existing workbook IDs.}
-\begin{tabularx}{\linewidth}{LL}
-\toprule
-\textbf{Previous paper ID} & \textbf{Current workbook ID} \\
-\midrule
-P16 & P12 \\
-P20 & P09 \\
-P43 & P32 \\
-\bottomrule
-\end{tabularx}
-\label{tab:4}
-\end{table}
-
-These papers were matched with their existing records instead of being counted as additional studies. The current workbook therefore contains 79 study records (P01-P79) after this reconciliation. \Cref{fig:1} shows the selection process.
-
-\subsection{PRISMA Flow Diagram}
+Selected papers were organised in the comparison workbook and given identifiers P01 to P79. The workbook also includes papers from a teammate's research list. Three records overlapped with existing ones (P16 with P12, P20 with P09 and P43 with P32) and were matched to the existing records and not counted twice. The workbook therefore holds 79 study records. \Cref{fig:1} shows the selection process.
 
 \begin{figure}[H]
 \centering
@@ -223,34 +190,14 @@ These papers were matched with their existing records instead of being counted a
 
 \section{Overview of the Selected Studies}
 
-\subsection{General Overview}
+\subsection{General Overview and Relevance}
 
-The literature survey contains 79 study records which are arranged according to paper identification P01 to P79.
+The 79 study records (P01--P79) cover dementia and AD diagnosis, forecasting from MCI to AD, machine and deep learning, multimodal learning and foundation models, explainable AI, neuro-symbolic and rule-based reasoning, knowledge graphs and ontologies, and clinical decision support. Not all are directly about predicting dementia; some address other conditions or general AI methods and were kept as useful ideas for the proposed research.
 
-The studies cover different areas related to dementia prediction, Alzheimer’s disease, explainable AI and neuro-symbolic AI.
-
-Not all 79 records are directly related to predicting dementia. Other medical conditions (or general AI methods) are studied in some studies. These papers have been included as useful ideas/methods which could be used in the proposed research.
-
-The following are the major areas of the selected studies:
-\begin{itemize}
-  \item Dementia/Alzheimer's disease diagnosis.
-  \item Forecasting MCI to Alzheimer's disease.
-  \item Machine learning and deep learning.
-  \item Multimodal learning and foundation models.
-  \item Explainable AI.
-  \item AI approaches involving neuro-symbolic and rule-based reasoning.
-  \item Knowledge graph, medical ontology.
-  \item Support and involvement from the clinician.
-\end{itemize}
-
-Papers were organized and the aim of the research, methods, data etc. identified using the comparison workbook.
-
-\subsection{Relevance of the Selected Studies}
-
-The workbook groups the papers into four categories based on their relevance to the proposed research (\Cref{tab:5} and \Cref{fig:2}).
+The workbook groups papers by relevance to the proposed research (\Cref{tab:5}). The nine Core papers are P01 (NeuroSymAD), P05 (NeSyQuaKE), P06 (ADFound), P09 (MRI XAI), P26 (cognitive-test rule learning), P27 (interpretable dementia prediction framework), P34 (CARE-AD), P35 (dominant-set fuzzy system) and P36 (context-enriched dementia XAI). The categories show how close a paper is to the research. They do not mean that every Core paper has stronger evidence than the others. Journal quartiles are recorded for 69 of the 79 records: 56 Q1, 12 Q2 and 1 Q3. Nine records are marked N/A, which does not mean a low quartile, and one was not verified in SCImago 2024.
 
 \begin{table}[htbp]
-\centering\small
+\centering\footnotesize
 \caption{Relevance categories of the 79 study records.}
 \begin{tabularx}{\linewidth}{LLL}
 \toprule
@@ -266,71 +213,12 @@ Total & 79 &  \\
 \label{tab:5}
 \end{table}
 
-The CORE papers are particularly important because they cover different parts of the proposed research.
-\begin{figure}[htbp]
-\centering
-\input{figures/relevance.tex}
-\caption{Number of papers in each relevance category.}
-\label{fig:2}
-\end{figure}
+\subsection{Research Areas and Themes}
 
-The nine CORE papers are:
-
-P01 – NeuroSymAD
-
-P05 – NeSyQuaKE
-
-P06 – ADFound
-
-P09 – MRI XAI
-
-P26 – Cognitive-test rule learning
-
-P27 – Interpretable dementia prediction framework
-
-P34 – CARE-AD
-
-P35 – Dominant-set fuzzy system
-
-P36 – Context-enriched dementia XAI
-
-The relevance categories show how closely a paper relates to the proposed research. They do not mean that every CORE paper has stronger evidence than every other paper.
-
-\subsection{Journal Quartiles}
-
-Quartile information is recorded for 69 of the 79 records: 56 Q1, 12 Q2 and 1 Q3. Nine records are marked N/A, and one is marked as not verified in SCImago 2024. N/A should not be interpreted as a low quartile; it may apply to a preprint, conference/workshop item or another source without a journal ranking. The quartile is a journal-level indicator and does not independently establish the quality of an individual study. \Cref{tab:6} and \Cref{fig:3} summarise the quartile information.
+\Cref{tab:7} gives the main research areas with example papers. The areas are related but address different questions: a model that diagnoses AD at the time of a test differs from one that predicts whether a person with MCI will later develop AD, and a model that explains a prediction differs from one that uses medical rules to make it. These differences matter when comparing studies. Thematic analysis found 32 XAI entries, 32 multimodal learning entries, 14 foundation model entries, 13 neuro-symbolic entries, 9 explicit-rule entries and 5 knowledge graph or ontology entries; a paper can count under more than one theme. XAI and multimodal learning are well covered, whereas neuro-symbolic work is rarer, and many of the 13 neuro-symbolic papers do not actually connect a neural network to symbolic reasoning. This is why the survey puts neuro-symbolic AI at its centre, with machine learning, multimodal learning and explainable AI as background.
 
 \begin{table}[htbp]
-\centering\small
-\caption{Journal quartiles of the 79 study records.}
-\begin{tabularx}{\linewidth}{LlL}
-\toprule
-\textbf{Quartile/status} & \textbf{Number} & \textbf{Interpretation} \\
-\midrule
-Q1 & 56 & Quartile recorded in workbook \\
-Q2 & 12 & Quartile recorded in workbook \\
-Q3 & 1 & Quartile recorded in workbook \\
-N/A & 9 & No applicable journal quartile recorded \\
-Not verified & 1 & Quartile requires checking \\
-Total & 79 &  \\
-\bottomrule
-\end{tabularx}
-\label{tab:6}
-\end{table}
-
-\begin{figure}[htbp]
-\centering
-\input{figures/quartiles.tex}
-\caption{Journal quartiles of the 79 study records.}
-\label{fig:3}
-\end{figure}
-
-\subsection{Main Research Areas Covered by the Studies}
-
-The selected papers cover several research areas. \Cref{tab:7} provides an overview of the main areas and some relevant examples.
-
-\begin{table}[htbp]
-\centering\small
+\centering\footnotesize
 \caption{Main research areas and example papers.}
 \begin{tabularx}{\linewidth}{LLL}
 \toprule
@@ -349,108 +237,11 @@ Clinical decision support & P26, P27, P34, P35, P36, P41 & Providing information
 \label{tab:7}
 \end{table}
 
-All these research areas are interrelated, but they are not all addressing the same issue.
+\subsection{Models and Data}
 
-For instance, a model that determines if a patient has Alzheimer's disease at the time of the test is different from one that determines if a person with MCI is likely later to develop Alzheimer's disease. Also, a model that is used to explain the prediction is different than a model that uses medical rules in the prediction process.
+Studies use traditional machine learning (support vector machines, random forests, logistic regression, decision trees) on selected clinical, cognitive or imaging features; deep learning such as convolutional neural networks on brain images; and foundation models or large language models that extract information from images, speech or clinical text. For example, \citet{yang2025adfound} pretrain a model on MRI and PET data, and \citet{li2025caread} use language models on clinical notes. Multimodal studies combine images with cognitive scores, clinical data, age and sex, but the benefit of each added data type has to be tested. Explanation methods such as SHAP and Grad-CAM show which features or image regions mattered, while decision rules, fuzzy rules and logical reasoning make the reasoning itself easier to follow.
 
-The differences must be considered when comparing the selected studies.
-
-\subsection{Number of Studies per Research Theme}
-
-The literature survey examines some key research areas such as Explainable AI (XAI), multimodal learning, foundation models, neuro-symbolic AI, rule-based reasoning, and knowledge graphs.
-
-32 XAI entries were identified from thematic analysis, 32 multimodal learning entries, 14 foundation model entries, 13 neuro-symbolic learning-related entries, 9 explicit-rule entries, and 5 knowledge graph or ontology entries. \Cref{tab:8} and \Cref{fig:4} show these counts. These themes may be overlapping – one research paper may address multiple themes.
-
-While the selected literature includes many works on XAI and multimodal learning, fewer works are related to neuro-symbolic AI. Moreover, many of the 13 papers related to a neuro-symbolic approach do not explicitly integrate neural networks with symbolic reasoning. Some talk about related concepts, employ other knowledge-based techniques, or lack clarity or integration between the two techniques.
-
-This suggests more research and development of neural models with clinical knowledge and symbolic reasoning. Hence, this literature survey focuses on neuro-symbolic AI in the middle of the review with appropriate background and comparison literature on machine learning, multimodal learning and explainable AI.
-
-\begin{table}[htbp]
-\centering\small
-\caption{Number of studies per research theme.}
-\begin{tabularx}{\linewidth}{LLL}
-\toprule
-\textbf{Research theme} & \textbf{Number of papers} & \textbf{Description} \\
-\midrule
-Explainable AI (XAI) & 32 & Studies focusing on explaining AI predictions and improving model transparency. \\
-Multimodal Learning & 32 & Studies combining different data types, such as MRI scans, clinical records and cognitive assessments. \\
-Foundation Models & 14 & Studies exploring large pre-trained models and their applications. \\
-Neuro-Symbolic AI & 13 & Studies involving neural models, symbolic reasoning or related knowledge-based approaches. \\
-Explicit Rule-Based Reasoning & 9 & Studies using defined rules or logical reasoning to support predictions. \\
-Knowledge Graphs / Ontologies & 5 & Studies using structured medical knowledge, relationships and clinical concepts. \\
-\bottomrule
-\end{tabularx}
-\label{tab:8}
-\end{table}
-
-\begin{figure}[htbp]
-\centering
-\input{figures/themes.tex}
-\caption{Number of studies per research theme.}
-\label{fig:4}
-\end{figure}
-
-\subsection{AI Models and Methods Used in the Studies}
-
-The chosen papers are based on various AI techniques. Some employ traditional machine learning, others deep learning, foundation models or a mix of the methods. The major techniques are summarized below.
-
-\paragraph{Traditional machine learning}
-
-Other studies employ methods like Support Vector Machines (SVM), Random Forest, logistic regression and decision trees. These methods are often used to classify patients using selected clinical, cognitive or imaging features.
-
-\paragraph{Deep learning}
-
-Other studies use neural networks such as Convolutional Neural Networks (CNNs) and other deep learning architectures. Such models can be trained to detect patterns in patient images of the brain and other patient data.
-
-\paragraph{Foundation models}
-
-Several recent papers rely on off-the-shelf models or large language models to glean meaningful information from images, speech or clinical text. For instance, \citet{yang2025adfound} work on the pretraining of a model based on MRI and PET data. Large Language Models (LLMs) are employed in healthcare to analyse Clinical Notes, such as in the work of \citet{li2025caread}
-
-An important point to make is that there are models specifically trained for a task, and there are studies that simply use an existing model.
-
-\paragraph{Multimodal learning}
-
-Some research integrates various types of patient data together. For instance, a brain image might be combined with cognitive test scores, other clinical data, and age and gender to create a model. The use of various data types may give more information than a single data type. But, the benefit must be tested properly.
-
-\paragraph{Explainable and rule-based methods}
-
-Some studies employ SHAP, GradCAM and other explanation techniques to visually demonstrate which features were the most important to a prediction. Other studies use decision rules, fuzzy rules / logical reasoning to make their results easier to understand. These approaches are relevant to the proposed research as it is important to make a prediction as well as an understanding of how the system reaches its decisions.
-
-\subsection{Datasets and Types of Data Used}
-
-The selected studies use different datasets and types of patient information. Some studies use publicly available research datasets, while others use private hospital or research data. Some datasets require registration and approval before researchers can access them. \Cref{tab:9} lists examples of the datasets used.
-
-\begin{table}[htbp]
-\centering\small
-\caption{Examples of datasets used in the selected studies.}
-\begin{tabularx}{\linewidth}{LLL}
-\toprule
-\textbf{Dataset} & \textbf{Type of information} & \textbf{Example of use} \\
-\midrule
-ADNI & MRI, PET, clinical and cognitive information & Alzheimer’s disease diagnosis and progression prediction. \\
-AIBL & Brain imaging, clinical and cognitive information & Dementia research and testing across different patient groups. \\
-OASIS & Brain imaging and clinical information & Dementia classification and model evaluation. \\
-NACC & Clinical, diagnostic and imaging information & Dementia diagnosis and progression research. \\
-TADPOLE & Longitudinal clinical and biomarker information & Predicting changes in Alzheimer’s disease. \\
-ADReSSo & Speech recordings and transcripts & Identifying Alzheimer’s disease using speech. \\
-UNMC verbal-fluency cohort & Audio recordings and language features & Studying language markers related to cognitive impairment. \\
-Private clinical databases & Electronic health records and clinical notes & Analysing patient history and identifying disease-related information. \\
-\bottomrule
-\end{tabularx}
-\label{tab:9}
-\end{table}
-
-The research studies include the use of various kinds of information, such as:
-\begin{itemize}
-  \item MRI and PET images: Give information on brain structure and brain activity.
-  \item Memory and thinking results of cognitive tests: Give information about memory and thinking ability.
-  \item Clinical information: Contains patient's age, medical history and other health related information.
-  \item Speech and language: Gives information about speech patterns, word choice and language ability.
-  \item Electronic Health Records: Attach clinical notes, diagnoses and information from patient visits.
-  \item Other image data: Studies have been conducted on retinal images for potential indications for dementia.
-\end{itemize}
-
-The studies vary in datasets and information types used. For instance, \citet{yang2025adfound} use MRI and PET information, and \citet{li2025caread} deals with longitudinal clinical notes. Another key study is the Australian study (P68) which incorporates data from the Australian AIBL. This will be helpful when thinking about the importance of various datasets for Australian dementia research. One drawback is the fact that ADNI is used for many imaging studies. Thus, it is important to think about whether their outcomes will be applicable to other patient populations and data sets.
+Data come from public research datasets, some of which need registration and approval, and from private hospital data. The studies use MRI and PET images, cognitive test results, clinical information, speech and language, electronic health records and retinal images. Many imaging studies rely on ADNI, so results may not transfer to other populations. One study (P68) uses the Australian AIBL data, which is useful for Australian dementia research.
 
 \section{Literature Review}
 
@@ -647,166 +438,54 @@ Research gap: More research is needed to understand how clinical knowledge can b
 
 \section{Proposed Framework options}
 
-The literature review identified several useful methods to develop an explainable neuro symbolic AI system. However, none of the studies in the reviewed collection contain all the components needed for the proposed research. In this section, three possible designs of the framework are presented (Figures 5–7). Each option combines neural learning and clinical knowledge differently. The aim is to compare these options and find the most suitable approach to the research aim. These are suggested designs for a framework. They are not yet experimentally developed and tested.
+The literature review found useful methods for an explainable neuro-symbolic AI system, but none of the reviewed studies contains all the components the proposed research needs. This section presents three possible designs (\Cref{fig:5,fig:6,fig:7}). Each combines neural learning and clinical knowledge differently. They are suggested designs and have not been developed and tested as complete systems.
 
-\subsection{Overall Aim of the Proposed Framework}
+\subsection{Aim and Prediction Task}
 
-The framework that is proposed will aim to integrate knowledge gained from patient information and medical knowledge to aid the prediction of Alzheimer's disease.
+The framework should integrate patient information and medical knowledge to help predict Alzheimer's disease. It should analyse patient information, learn useful patterns from brain images and medical data, relate model outputs to medical concepts, apply clinical rules, explain how a prediction was made and give health care providers information they can read. It should not only produce a risk score; it should also show how the patient information and the rules contribute to the outcome.
 
-The system should be able to:
-\begin{itemize}
-  \item Analyse patient information.
-  \item Understand some useful patterns from brain images and medical information.
-  \item Relate outputs of models to medical concepts.
-  \item Apply clinical rules to help make predictions.
-  \item Include some explanation of how the prediction was made.
-  \item Give health care providers information to read.
-\end{itemize}
-
-The framework should not just generate a risk score. It should also show how the available patient information and medical rules contribute to the outcome.
-
-\subsection{Proposed Prediction Task}
-
-One proposed prediction task in the framework selection document is for prediction of whether a person with MCI will suffer from Alzheimer's Dementia within 36 months.
-
-The following information is suggested as input:
-\begin{itemize}
-  \item MRI images.
-  \item Cognitive test results.
-  \item Patient demographic information.
-  \item Relevant clinical information.
-\end{itemize}
-
-The result would be an estimated chance of progression from MCI to Alzheimer's disease in the chosen time period.
-
-This is still a proposed task, however. Final prediction period, patient group and dataset must be agreed with the supervisor and checked against data availability.
+The proposed task is to predict whether a person with MCI will develop Alzheimer's dementia within 36 months, from MRI images, cognitive test results, demographic information and other clinical information. The output is an estimated probability of progression in the chosen period. The final period, patient group and dataset must still be agreed with the supervisor and checked against data availability.
 
 \subsection{Option A – Academic Framework: Learnable Logical Reasoning}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.8\linewidth]{figures/option_a.png}
+\includegraphics[width=0.7\linewidth]{figures/option_a.png}
 \caption{Option A: academic framework with learnable logical reasoning.}
 \label{fig:5}
 \end{figure}
 
-\textbf{Main idea:} Teach the AI system to learn from patient data while using medical knowledge during the prediction process.
+\textbf{Main idea:} teach the system to learn from patient data while using medical knowledge during prediction. A pretrained neural encoder analyses the patient information (MRI scans, cognitive tests and so on) and turns it into clinical concepts. A learnable logical predictor, such as a Logical Neural Network (LNN), applies medical rules and logical relationships to these concepts, produces the risk prediction and explains it with the concepts and rules used.
 
-In this approach, a pretrained neural model analyses patient information. The information learned by the neural model is then connected to validated medical concepts and logical rules.
-
-A learnable logical predictor, such as a Logical Neural Network (LNN), can use these concepts and rules during prediction.
-
-The system learns from patient information while also considering the clinical rules included in the framework.
-
-\paragraph{How it works}
-\begin{enumerate}
-  \item The system receives patient information, including MRI scans, cognitive tests, etc.
-  \item The patient information is provided to a pretrained neural encoder to analyse.
-  \item The encoder identifies useful features and transforms them into meaningful clinical concepts.
-  \item These concepts are passed to a logical predictor.
-  \item The logical predictor applies medical rules and logical relationships.
-  \item The system generates a prediction of Alzheimer's disease risk.
-  \item The system provides an explanation based on the clinical concepts and rules used.
-\end{enumerate}
-
-\paragraph{Advantages}
-\begin{itemize}
-  \item Clinical rules can influence the prediction process.
-  \item The system can combine neural learning with logical reasoning.
-  \item It provides an opportunity to examine how medical knowledge affects predictions.
-  \item It is closely related to the main research question.
-\end{itemize}
-
-\paragraph{Limitations}
-\begin{itemize}
-  \item Requires suitable clinical concepts and labelled data.
-  \item Developing and training the logical system may be complex.
-  \item The rules need expert review and validation.
-  \item The system must be tested to ensure that the rules improve rather than reduce prediction quality.
-\end{itemize}
+\emph{Advantages:} clinical rules influence the prediction, neural learning is combined with logical reasoning, and the effect of medical knowledge can be examined; it is closely tied to the main research question. \emph{Limitations:} it needs suitable clinical concepts and labelled data, the logical system may be complex to develop and train, the rules need expert review, and testing must show that the rules improve prediction quality.
 
 \subsection{Option B – Industry Framework: Rule-Based and Auditable Prediction}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.8\linewidth]{figures/option_b.png}
+\includegraphics[width=0.7\linewidth]{figures/option_b.png}
 \caption{Option B: industry framework with rule-based, auditable prediction.}
 \label{fig:6}
 \end{figure}
 
-A general idea is to leverage a pretrained neural model to get information but employ a separate rule-based model for making a final risk decision. One direction is to retain the pre-trained model as frozen model. This implies that it is not updated with its major parameters during the later framework development. The system is used to retrieve information from patient information and transform it into clinical concepts.
+\textbf{Main idea:} use a frozen pretrained neural model only to extract information, and a separate rule-based model to make the final risk decision. The frozen model's parameters are not updated later in development. It turns patient information into clinical concepts, a rule-based predictor applies reviewed medical rules to them, and the system outputs a risk category with an explanation. Healthcare professionals can review the rules and the information used.
 
-The concepts are then carried over to the rule-based risk predictor. The rule-based system does this by applying a set of medical rules which have been reviewed to make the final prediction. How it works
-\begin{itemize}
-  \item The pretrained neural model is fed with patient information.
-  \item The model processes the information and extracts useful features.
-  \item The information retrieved is translated into clinical concepts.
-  \item The ideas are fed into a rule-based predictor.
-  \item The system processes the approved medical rules.
-  \item The final risk category and explanation are generated.
-  \item The rules are accessible to healthcare professionals for review, as is the information used.
-\end{itemize}
-
-\paragraph{Advantages}
-\begin{itemize}
-  \item The final decision is based on visible rules.
-  \item Rules can be reviewed and updated separately.
-  \item It provides a clear explanation of how the system reached its result.
-  \item It may be easier to audit and maintain.
-\end{itemize}
-
-\paragraph{Limitations}
-\begin{itemize}
-  \item The quality of the extracted clinical concepts is important.
-  \item A rule-based model may have limited ability to represent complex patterns.
-  \item If the rules are incomplete or incorrect, predictions may be affected.
-  \item The system needs testing to determine whether its performance is suitable.
-\end{itemize}
+\emph{Advantages:} the final decision rests on visible rules that can be reviewed and updated separately, the explanation is clear, and the system may be easier to audit and maintain. \emph{Limitations:} the quality of the extracted concepts matters, a rule-based model may not capture complex patterns, incomplete or wrong rules affect predictions, and performance still needs testing.
 
 \subsection{Option C – Hybrid Framework: Neural Prediction with Clinical-Rule Adjustment}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.8\linewidth]{figures/option_c.png}
+\includegraphics[width=0.7\linewidth]{figures/option_c.png}
 \caption{Option C: hybrid framework with neural prediction and clinical-rule adjustment.}
 \label{fig:7}
 \end{figure}
 
-\textbf{Main idea:} Allow the neural model to make an initial prediction, then use clinical knowledge and weighted rules to adjust the prediction.
+\textbf{Main idea:} let the neural model make an initial prediction, then use clinical knowledge and weighted rules to adjust it. A pretrained encoder analyses MRI and cognitive test information and a neural model gives an initial Alzheimer's risk score. The system identifies clinical concepts and applies validated medical rules, which adjust or support the first score. It gives the final risk score and an explanation of how each rule contributed, and practitioners can see both the prediction and its supporting information.
 
-This is a hybrid method that uses a combination of neural models and rule-based reasoning. Patient information is analyzed by the neural model, and an initial risk score is generated. The system can also recognize relevant clinical concepts and use validated medical rules. These rules then modify or substantiate the first guess. This allows one to make a comparison between the original neural prediction and the final adjustment of the rule.
+\emph{Advantages:} it combines neural learning with medical knowledge, allows the original and adjusted predictions to be compared, makes it possible to measure the added value of clinical rules, and supports patient-specific explanations. \emph{Limitations:} the source of every rule must be clear, the method for adjusting the neural score needs careful design, explanations must show accurately how the rules affected the result, and the complete framework needs external validation.
 
-\paragraph{How it works}
-\begin{itemize}
-  \item Patient information is fed into the system, including MRI images and cognitive test results.
-  \item The information is then analyzed by a pretrained neural encoder.
-  \item A neural model generates an initial Alzheimer's disease risk score.
-  \item Relevant clinical concepts are identified by the system.
-  \item Validated medical rules are applied to these concepts.
-  \item The rules adjust the initial neural prediction.
-  \item The system gives the final risk score and a clear explanation of the contributions of the various rules.
-\end{itemize}
-
-Healthcare practitioners have access to the prediction and the information supporting the prediction.
-
-\paragraph{Advantages}
-\begin{itemize}
-  \item Combines neural learning with medical knowledge.
-  \item Allows comparison between the original prediction and the adjusted prediction.
-  \item Makes it possible to measure the additional value of clinical rules.
-  \item Provides a practical way to test whether explicit medical knowledge improves prediction.
-  \item Supports the development of patient-specific explanations.
-\end{itemize}
-
-\paragraph{Limitations}
-\begin{itemize}
-  \item The source of every clinical rule must be clear.
-  \item The method used to adjust the neural score needs to be carefully designed.
-  \item The explanations must accurately show how the rules affected the result.
-  \item The complete framework requires external validation
-\end{itemize}
-
-\subsection{Comparison of the Three Framework Options}
+\subsection{Comparison of the Options}
 
 The three options use different approaches to combine neural models and clinical knowledge. \Cref{tab:12} compares them.
 
@@ -1076,6 +755,24 @@ The non-circular rules were about 5 percentage points less accurate than the mod
 
 \textbf{Consistency check.} With the circular cohort rules, the model and the rules disagreed for 721 participants (24.5\%), and in those cases the rule was right 89.3\% of the time and the model 10.3\%. With the non-circular rules the picture reverses: they disagreed for 787 participants (27.8\%), and the model was right 64.3\% of the time against 34.6\% for the rule. The apparent advantage of the rule layer therefore came from the circular use of CDR and MMSE, not from extra clinical knowledge.
 
+\begin{table}[htbp]
+\centering\small
+\caption{Task 1 confusion matrix of the model without CDR, CDR-SB and MMSE (2,946 participants). Rows are the recorded diagnosis and columns the predicted diagnosis.}
+\label{tab:confusion}
+\begin{tabularx}{\linewidth}{lrrrr}
+\toprule
+\textbf{Recorded diagnosis} & \textbf{Predicted CN} & \textbf{Predicted MCI} & \textbf{Predicted dementia} & \textbf{Correct} \\
+\midrule
+CN (1,196) & 963 & 233 & 0 & 80.5\% \\
+MCI (1,287) & 266 & 923 & 98 & 71.7\% \\
+Dementia (463) & 1 & 145 & 317 & 68.5\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Errors are almost all between neighbouring groups. The model called no CN participant dementia and only one dementia participant CN, whereas it confused CN with MCI and MCI with dementia often (\Cref{tab:confusion}).
+
+
 \subsection{Task 2: MCI-to-Dementia Conversion (940 Participants)}
 
 \Cref{tab:14} shows the results for predicting conversion within 24 months in 940 participants with MCI (203 converters, 22\%).
@@ -1107,7 +804,56 @@ The rule score is still useful as an explanation. \Cref{fig:8} shows that the ob
 \label{fig:8}
 \end{figure}
 
-\textbf{Feature importance compared with the rules.} Permutation importance ranked FAQ first (AUC drop 0.046), followed by ADAS-Cog 13 (0.021), the memory composite (0.009) and hippocampal volume (0.006). Three of these four are also rule features (FAQ, memory and hippocampus), so the model and the rules largely rely on the same clinical information. The other two rule features, APOE ε4 (0.0004) and MMSE (0.000), added almost nothing once the other features were known.
+\textbf{Calibration.} \Cref{fig:calibration} shows that the model's predicted probabilities are usable but not exact. Very high predicted risks are too high for Task 2 and for dementia in Task 1, so probabilities should be shown with a caution until they are recalibrated.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/proto_calibration.png}
+\caption{Calibration of the out-of-fold predictions. Left: Task 2 (conversion within 24 months). Right: Task 1, dementia versus the other two groups, without CDR and MMSE. The dashed line is perfect calibration.}
+\label{fig:calibration}
+\end{figure}
+
+\textbf{Feature importance compared with the rules.} \Cref{tab:importance} ranks the Task 2 model's features by permutation importance and marks the features that are also used by a risk rule. Three of the five most important features (FAQ, memory composite and hippocampal volume) are rule features, and the five rule features together account for about 71\% of the total importance (0.062 of 0.087, computed from the table values). The other two rule features, APOE $\varepsilon$4 and MMSE, added almost nothing once the other features were known. The model and the rules therefore rely largely on the same clinical information, which supports using the rules as an explanation, but this is a comparison of rankings and not a test of how faithfully the rules describe the model.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Permutation importance (AUC drop, 10 repeats) of the Task 2 model, shown for the features with importance above 0.0003 and for MMSE. All other features were below 0.0003.}
+\label{tab:importance}
+\begin{tabularx}{\linewidth}{lrL}
+\toprule
+\textbf{Feature} & \textbf{AUC drop} & \textbf{Used by a risk rule} \\
+\midrule
+FAQ & 0.0462 & Yes (FAQ $\geq$ 9) \\
+ADAS-Cog 13 & 0.0214 & No \\
+Memory composite & 0.0089 & Yes (lowest third) \\
+Hippocampus / ICV & 0.0062 & Yes (lowest third) \\
+Ventricles / ICV & 0.0017 & No \\
+Executive composite & 0.0016 & No \\
+APOE $\varepsilon$4 count & 0.0004 & Yes (carrier) \\
+MMSE & 0.0000 & Yes ($\leq$ 26) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Example of the decision-support output.} \Cref{tab:example} shows the format of the output that the prototype writes for each participant with MCI. It is a constructed example and not a real participant, because individual ADNI data cannot be published. The observed conversion rate for three rules is taken from the full results.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Constructed example of the Task 2 decision-support output (not a real participant).}
+\label{tab:example}
+\begin{tabularx}{\linewidth}{lL}
+\toprule
+\textbf{Item} & \textbf{Content} \\
+\midrule
+Risk level & Model probability of dementia within 24 months: 0.55 (example value) \\
+Rules that fired & FAQ $\geq$ 9; hippocampal volume in the lowest third; memory composite in the lowest third \\
+Rules not fired & APOE $\varepsilon$4 carrier; MMSE $\leq$ 26 \\
+Rule score & 3 of 5. Among the 137 participants with MCI who had 3 rules, 47\% converted \\
+Missing-data flags & None \\
+Consistency & Model risk and rule score agree (both above average) \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \subsection{MRI Pilot (402 Participants)}
 
@@ -1172,11 +918,21 @@ For Task 2, a model trained only on ADNI1 (340 participants with MCI, 118 conver
 
 These results support the cautious view in Section~7: combining neural prediction with clinical rules is feasible and makes predictions easier to explain, but in this prototype it has not yet been shown to make them more accurate. Testing rule-adjusted scores (Option C), a stronger imaging model and external validation, for example on the Australian AIBL cohort, are the next steps.
 
+\section{Discussion}
+
+\paragraph{What the prototype shows.} With cognitive and functional measures available, a standard model predicts baseline diagnosis (balanced accuracy 0.736 without CDR and MMSE) and two-year conversion (AUC 0.861) reasonably well, and its errors are mostly between neighbouring groups. The rule layer did not make these predictions more accurate. When CDR and MMSE were removed from the rules, they were about five points less accurate than the model and, where the two disagreed, the model was right about twice as often. The earlier impression that rules beat the model came from circular use of the scores that define the diagnosis. A neuro-symbolic result is only informative when the rules and the label do not share inputs.
+
+\paragraph{What the rule layer adds.} Its value in this prototype is explanation and review. The rule score gives a graded risk picture that a clinician can read (conversion rose from 2\% with no rules to 85\% with all five, although only 13 participants had five), the consistency check flags cases for review, and the model and rules rely on largely the same features. These are the explanation and decision-support parts of the framework. What was not tested is whether clinicians find the output useful, or whether the rule trace describes the model's reasoning faithfully, which is RQ3. Option C also proposed weighted rules that adjust the neural score; only the simpler form, with rules as inputs and as a check, was built. Because adding the flags left the AUC unchanged (0.861 in both), weighting the rules may not change accuracy either, and it is better judged on the quality of the explanation.
+
+\paragraph{Role of MRI.} In the pilot, MRI added nothing measurable when cognitive tests were present, which is consistent with these tests already carrying most of the signal for diagnosis. Without cognitive tests, interpretable regional FreeSurfer measures helped more than the generic pretrained embedding, and the embedding did not separate the diagnostic groups, probably because it was trained on a different population and scanner type. For this framework, interpretable regional measures also fit the rule layer better than an opaque embedding. A foundation model trained on dementia data, as proposed in the framework, was not tested.
+
+\paragraph{Generalisation and next steps.} The cross-phase check shows that the Task 1 model loses accuracy on later ADNI phases, partly through over-fitting that stronger regularisation reduces, while the Task 2 model holds up. Because all phases come from one study, this is not external validation. The most useful next steps are validation on an Australian cohort such as AIBL, adding amyloid and tau biomarkers where available, learning rules from data and comparing them with the hand-written ones, a clinician review of the output, and a foundation-model encoder in place of the gradient-boosting model.
+
 \section{Conclusion}
 
-The literature shows that AI approaches to dementia prediction are advancing in imaging, cognitive data, speech, clinical records and foundation models. These methods can be used to aid diagnosis and prediction of disease progression. Trustworthy clinical decision support requires more than accuracy. Explanations must be trustworthy, clinically meaningful and comprehensible to the individuals to whom they are given.
+The literature shows that AI approaches to dementia prediction are advancing in imaging, cognitive data, speech, clinical records and foundation models, but trustworthy decision support needs more than accuracy: explanations must be trustworthy, clinically meaningful and understandable. Neuro-symbolic AI is a promising direction because it can combine the pattern-learning strength of neural models with explicit clinical knowledge.
 
-Neuro-symbolic AI is a promising direction because it can fuse the pattern-learning capabilities of neural models with explicit clinical knowledge. The usefulness of the neuro-symbolic approach, however, should be carefully tested. The next step is to evaluate different integration techniques with an explicit experimental design and to assess the quality of performance and explanations independently. This would help in assessing the feasibility of neuro-symbolic models in providing transparent and useful support for prediction of Alzheimer's disease.
+The ADNI prototype shows that a rule layer built from published criteria can be added to a data-driven model, can flag disagreements and can give a readable risk explanation, but that, once circular inputs are removed, it did not improve accuracy. The next step is to test the integration with an explicit design, an external cohort and a clinical evaluation, and to assess performance and explanation quality separately.
 
 \nocite{*} % keep every entry of the original Word reference list
 \bibliographystyle{apalike}

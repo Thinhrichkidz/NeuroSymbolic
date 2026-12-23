@@ -1,0 +1,194 @@
+{
+  "n": 134,
+  "arms": {
+    "B rules, 5 (score) | measured (FreeSurfer)": {
+      "auc": {
+        "mean": 0.7247631708012191,
+        "ci95": [
+          0.6376432850704912,
+          0.8008712043104587
+        ]
+      },
+      "sens_at_80_spec": 0.5
+    },
+    "Neural LR | measured (FreeSurfer)": {
+      "auc": {
+        "mean": 0.8209970972062399,
+        "ci95": [
+          0.742089909086164,
+          0.8848570369149638
+        ]
+      },
+      "sens_at_80_spec": 0.62
+    },
+    "C adjust (logit + rule weights) | measured (FreeSurfer)": {
+      "auc": {
+        "mean": 0.7975322034472597,
+        "ci95": [
+          0.7178398859543818,
+          0.8708170735003918
+        ]
+      },
+      "sens_at_80_spec": 0.58
+    },
+    "C feature (LR + flags) | measured (FreeSurfer)": {
+      "auc": {
+        "mean": 0.8024725864955325,
+        "ci95": [
+          0.7261238934676435,
+          0.8760812812635516
+        ]
+      },
+      "sens_at_80_spec": 0.54
+    },
+    "B rules, 5 (score) | SFCN probe": {
+      "auc": {
+        "mean": 0.7598826404654518,
+        "ci95": [
+          0.6723535973739816,
+          0.8369156728026964
+        ]
+      },
+      "sens_at_80_spec": 0.48
+    },
+    "Neural LR | SFCN probe": {
+      "auc": {
+        "mean": 0.8222729103319998,
+        "ci95": [
+          0.746358923819759,
+          0.887382269904009
+        ]
+      },
+      "sens_at_80_spec": 0.68
+    },
+    "C adjust (logit + rule weights) | SFCN probe": {
+      "auc": {
+        "mean": 0.800708941762634,
+        "ci95": [
+          0.7259596747863896,
+          0.8698020141196012
+        ]
+      },
+      "sens_at_80_spec": 0.58
+    },
+    "C feature (LR + flags) | SFCN probe": {
+      "auc": {
+        "mean": 0.8100844999578776,
+        "ci95": [
+          0.7280431096681097,
+          0.8799316172957476
+        ]
+      },
+      "sens_at_80_spec": 0.64
+    },
+    "B rules, 5 (score) | age+sex control probe": {
+      "auc": {
+        "mean": 0.7198190915517357,
+        "ci95": [
+          0.6286454973660163,
+          0.7999999999999999
+        ]
+      },
+      "sens_at_80_spec": 0.48
+    },
+    "Neural LR | age+sex control probe": {
+      "auc": {
+        "mean": 0.8192903964998609,
+        "ci95": [
+          0.7465618345870842,
+          0.8849354255101551
+        ]
+      },
+      "sens_at_80_spec": 0.7
+    },
+    "C adjust (logit + rule weights) | age+sex control probe": {
+      "auc": {
+        "mean": 0.8000571643022673,
+        "ci95": [
+          0.7201595099072664,
+          0.866768815064094
+        ]
+      },
+      "sens_at_80_spec": 0.56
+    },
+    "C feature (LR + flags) | age+sex control probe": {
+      "auc": {
+        "mean": 0.8022217240379258,
+        "ci95": [
+          0.7223759651329351,
+          0.8762175324675324
+        ]
+      },
+      "sens_at_80_spec": 0.56
+    },
+    "B 4 rules, no hippocampus": {
+      "auc": {
+        "mean": 0.7156431240396495,
+        "ci95": [
+          0.621161712398374,
+          0.7976342072409488
+        ]
+      },
+      "sens_at_80_spec": 0.34
+    }
+  },
+  "paired": {
+    "B5 SFCN probe - measured (FreeSurfer)": {
+      "mean": 0.03308530429826946,
+      "ci95": [
+        -0.011973528324855525,
+        0.07979109970311725
+      ]
+    },
+    "B5 SFCN probe - age+sex control probe": {
+      "mean": 0.037985114265557014,
+      "ci95": [
+        -0.0018601199448426554,
+        0.08284261015452693
+      ]
+    },
+    "B5 SFCN probe - B4 no hippocampus": {
+      "mean": 0.044137737253505886,
+      "ci95": [
+        0.005967498082790166,
+        0.08321706748536013
+      ]
+    },
+    "C SFCN probe - measured (FreeSurfer)": {
+      "mean": 0.002020218273301561,
+      "ci95": [
+        -0.03150148773131172,
+        0.03479978354978353
+      ]
+    },
+    "C SFCN probe - age+sex control probe": {
+      "mean": 0.0011146857039547205,
+      "ci95": [
+        -0.02843935121895651,
+        0.030873421799011452
+      ]
+    }
+  },
+  "concept_quality_sfcn_vs_freesurfer": {
+    "n": 128,
+    "pearson_r": 0.5379778609540413,
+    "r2": 0.22493726853871265,
+    "bottom_tertile_flag_agreement": 0.7265625,
+    "cohen_kappa": 0.3603655054254712
+  },
+  "repeated_cv_mean_auc": {
+    "B rules, 5 (score) | measured (FreeSurfer)": 0.7207619047619047,
+    "Neural LR | measured (FreeSurfer)": 0.799952380952381,
+    "C adjust (logit + rule weights) | measured (FreeSurfer)": 0.7778095238095238,
+    "C feature (LR + flags) | measured (FreeSurfer)": 0.7866190476190477,
+    "B rules, 5 (score) | SFCN probe": 0.7593333333333333,
+    "Neural LR | SFCN probe": 0.8032380952380951,
+    "C adjust (logit + rule weights) | SFCN probe": 0.7868571428571429,
+    "C feature (LR + flags) | SFCN probe": 0.7956190476190477,
+    "B rules, 5 (score) | age+sex control probe": 0.7326666666666667,
+    "Neural LR | age+sex control probe": 0.7904761904761904,
+    "C adjust (logit + rule weights) | age+sex control probe": 0.7709999999999999,
+    "C feature (LR + flags) | age+sex control probe": 0.782904761904762,
+    "B 4 rules, no hippocampus": 0.7172142857142857
+  }
+}

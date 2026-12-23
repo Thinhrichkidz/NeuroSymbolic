@@ -1,8 +1,30 @@
 import pandas as pd
 
+from .config import load_config
+
 
 def rd(path, **kw):
     return pd.read_csv(path, low_memory=False, **kw)
+
+
+def load_baseline():
+    """The merged one-row-per-participant table written by pipeline.run."""
+    return rd(load_config()["dirs"]["processed"] / "adni_baseline_merged.csv")
+
+
+def load_mci():
+    """The 940 MCI with a known 24-month outcome (Task 2)."""
+    df = load_baseline()
+    mci = df[df.CONV24.notna()].reset_index(drop=True)
+    assert len(mci) == 940, len(mci)
+    return mci
+
+
+def pilot_subset(mci):
+    """The 134 of them that are in the MRI pilot."""
+    pilot = mci[mci.RID.isin(rd(load_config()["mri"]["pilot_list"]).RID)].reset_index(drop=True)
+    assert len(pilot) == 134, len(pilot)
+    return pilot
 
 
 def clean(s):  # ADNI missing codes are negative numbers
